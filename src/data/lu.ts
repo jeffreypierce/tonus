@@ -1,7 +1,6 @@
 // lu.ts — Liber Usualis 1961 corpus (primary antiphon/hymn source)
 // Extracted from GregoBase (source ID 3) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
-// Chants: 2446
+// Chants: 2442
 // LA fills gaps for chant IDs not present here.
 import type { Chant } from "./types.js";
 import type { ChantData } from "./gr.js";
@@ -799,15 +798,6 @@ const LU_DATA_0: ChantData[] = [
     mode: "2",
     books: ["lu", "gr"],
     pages: { "gr": [{ page: "210", sequence: 1, extent: 1 }], "lu": [{ page: "679", sequence: 1, extent: 2 }] },
-  },
-  {
-    id: "gregobase:142",
-    incipit: "Asperges me (ad lib.) II",
-    gabc: "(c4) A(f)spér(fe)ges(de) me,(e.) *(,) Dó(e')mi(g)ne,(gh) hys(ixhi)só(h)po,(gf) et(gh) mun(gf)dá(ef)bor :(ed..) (:) la(cd)vá(fe)bis(fg) me,(g.) (,) et(g) su(ixhi)per(h') ni(g)vem(gf~) de(gh)al(gf~)bá(e.)bor.(e.) (::) <i>Ps. 50.</i> Mi(h)se(gh)ré(h)re(h) me(g)i(h) De(i)us,(h.) *(:) se(h)cún(h)dum(h) ma(h)gnam(h) mi(h)se(h)ri(h)cór(g')di(h)am(ih) tu(gf)am.(e.) (::) Gló(h)ri(gh)a(h) Pa(h)tri,(h') et(h) Fí(h')li(h)o,(h.) (,) et(h) Spi(h)rí(h)tu(g)i(h) San(i)cto.(h.) *(:) Sic(h)ut(gh) e(h)rat(h') in(h) prin(h)cí(h)pi(h)o,(h.) et(h) nunc,(g) et(h) sem(i)per,(h.) (:) et(h) in(h) sǽ(h)cu(h)la(h) sæ(h)cu(g')ló(h)rum.(ih) A(gf)men.(e.) (::)",
-    office: "an",
-    mode: "4",
-    books: ["lu", "gr"],
-    pages: { "gr": [{ page: "4*", sequence: 1, extent: 1 }], "lu": [{ page: "13", sequence: 2, extent: 1 }] },
   },
   {
     id: "gregobase:143",
@@ -2869,15 +2859,6 @@ const LU_DATA_0: ChantData[] = [
     mode: "8",
     books: ["lu", "gr"],
     pages: { "gr": [{ page: "621", sequence: 1, extent: 2 }], "lu": [{ page: "1676B", sequence: 1, extent: 2 }] },
-  },
-  {
-    id: "gregobase:497",
-    incipit: "Asperges me",
-    gabc: "(c2) A(cd)SPÉR(fvED)GES(ef) me,(g.) (,) * Dó(h!iwj)mi(ji)ne,(hg) (,) hys(h)só(g_[oh:h]f)po,(ef) et(gvFD') mun(e)dá(cdc___)bor :(c.) (:) la(cd)vá(fvED)bis(ef) me,(g.) (;) et(g!hw!ivHG) su(fe)per(d') ni(f)vem(ef) de(gvFD')al(e)bá(cdc___)bor.(c.) (::) <i>Ps.~50.</i> Mi(cfe)se(fg)ré(g')re(g) me(gi)i,(h) De(hg)us,(gh..) *(:) se(ge)cún(fg~)dum(g') ma(g)gnam(g') mi(g)se(g')ri(g)cór(g!hwi)di(g')am(f) tu(fff)am.(dc..) (::) Gló(cfe)ri(fg)a(g) Pa(g)tri,(g') et(g) Fí(g)li(g)o,(g.) (,) et(g) Spi(g)rí(gi)tu(h')i(h) San(hg~)cto :(gh..) *(:) Sic(ge)ut(fg) e(g)rat(g') in(g) prin(g)cí(g')pi(g)o,(g.) (,) et(g) nunc,(gi) et(h) sem(hg~)per,(gh..) (:) et(ge) in(fg) saé(g)cu(g)la(g') sae(g)cu(g!hwi)ló(g')rum.(f) A(fff)men.(dc..) (::)",
-    office: "an",
-    mode: "7",
-    books: ["lu", "gr"],
-    pages: { "gr": [{ page: "1*", sequence: 1, extent: 2 }], "lu": [{ page: "11", sequence: 1, extent: 1 }] },
   },
   {
     id: "gregobase:499",
@@ -5229,15 +5210,6 @@ const LU_DATA_0: ChantData[] = [
     pages: { "gr": [{ page: "187", sequence: 2, extent: 2 }], "lu": [{ page: "610", sequence: 1, extent: 2 }] },
   },
   {
-    id: "gregobase:905",
-    incipit: "Asperges me (ad lib.) I",
-    gabc: "(c2) A(cd)spér(fe~)ges(fg) me,(g.) *(,) Dó(hhi)mi(h)ne,(g') hys(h)só(g_[oh:h]f)po,(ef) et(gf) mun(d)dá(c.)bor :(c.) (:) la(cd)vá(fe)bis(fg) me,(g.) (,) et(gh) su(f)per(fd~) ni(f)vem(ef) de(gf)al(d)bá(c.)bor.(c.) (::)",
-    office: "an",
-    mode: "7",
-    books: ["lu", "gr"],
-    pages: { "gr": [{ page: "3*", sequence: 1, extent: 1 }], "lu": [{ page: "13", sequence: 1, extent: 1 }] },
-  },
-  {
     id: "gregobase:906",
     incipit: "Sederunt principes",
     gabc: "(c3) SE(b)dé(dd/f_ef)runt(ded.) <clear>*(,) prín(de'f)ci(f)pes,(fefED'dfvEDed..) (;) et(d) ad(d)vér(e)sum(f) me(h_[oh:h]i_[oh:h]h_[oh:h]/ihh/fgf.) (,) lo(f)que(hh)bán(hh//hh)tur :(f.) (:) et(f) in(h)í(i!jwk)qui(i.) per(h)se(h)cú(h)ti(gh) sunt(fe~) me.(dfe___//highf./dfe/feed.0) (::) <sp>V/</sp>. Ád(d)ju(d)va(f) me,(gxg) Dó(h)mi(h)ne(ihh'hfhv.ijh.1) (,) (hv.ijIH.ijHF.ghFD.1) (,) (fdfED//fd/ef!hh/ig/hf/hi!kkkh..) (;) De(f!h'i)us(ih/jki/hhf.) (`) me(hf/hhh)us :(h.f!gwh!iv.hi/jhh/iih.0) (:) sal(d)vum(d) me(d) fac(d.) (,) pro(d)pter(d) mi(d)se(d)ri(d)cór(dfE'D)di(ef)am(f.) () * tu(fhG'Fhhh)am.(hhf.) (,) (gxg_[oh:h]fgvED.fgED.fehv.hhhff//dfe/feed.0) (::)",
@@ -5416,10 +5388,7 @@ const LU_DATA_0: ChantData[] = [
     mode: "2",
     books: ["lu", "gr", "la"],
     pages: { "gr": [{ page: "110*", sequence: 1, extent: 2 }], "la": [{ page: "[181]", sequence: 1, extent: 2 }], "lu": [{ page: "1770", sequence: 1, extent: 1 }] },
-  }
-];
-
-const LU_DATA_1: ChantData[] = [
+  },
   {
     id: "gregobase:937",
     incipit: "Jubilate Deo universa",
@@ -5446,7 +5415,10 @@ const LU_DATA_1: ChantData[] = [
     mode: "4",
     books: ["lu", "gr"],
     pages: { "gr": [{ page: "282", sequence: 1, extent: 1 }], "lu": [{ page: "840", sequence: 1, extent: 2 }] },
-  },
+  }
+];
+
+const LU_DATA_1: ChantData[] = [
   {
     id: "gregobase:940",
     incipit: "Per lignum",
@@ -5545,15 +5517,6 @@ const LU_DATA_1: ChantData[] = [
     mode: "3",
     books: ["lu", "gr"],
     pages: { "gr": [{ page: "578", sequence: 1, extent: 2 }], "lu": [{ page: "1593", sequence: 2, extent: 2 }] },
-  },
-  {
-    id: "gregobase:958",
-    incipit: "Vidi aquam",
-    gabc: "(c3) VI(ef)di(fd/fe) a(efe___)quam(e.) <clear>*(,) e(e)gre(ef/hg)di(gf)én(hh)tem(fg) de(ef) tem(e!hh/if~)plo,(fe/fgf.) (;) a(ef) lá(e!hhi)te(f)re(fe) dex(f/hef)tro,(ed..) (;) al(e)le(efde)lú(ef/hfg){ia} :(fe..) (:) et(ef) o(e!fwg'!hv)mnes,(h') ad(h) quos(h) per(gf~)vé(gh)nit(g.) (,) a(hhhg)qua(fi) i(h_g)sta,(hiH'GhvG'FEfe..) (;) sal(e!hhhi)vi(h) fa(h!iwji)cti(hvGF) sunt,(f.) (,) et(fe~) di(f/hef)cent,(ed..) (;) al(ef)le(f)lú(fgf~){ia},(f.) (,) al(fvE~D~)le(ef/h.f!gwh)lú(efe___){ia}.(e.) (::) \r\n<i>Ps. 117.</i> Con(e)fi(fe)té(eh)mi(h)ni(h') Dó(h)mi(h)no(h) quó(hg)ni(hi)am(i) bo(hi)nus :(h.) *(:) quó(hf)ni(fh)am(h) in(h) saé(h')cu(h)lum(h) mi(h)se(h)ri(h)cór(hhg)di(ef)a(hg) e(f)jus.(e.) (::) \r\nGló(e)ri(fe)a(eh) Pa(h)tri,(h') et(h) Fí(h)li(h)o,(h.) (,) et(h) Spi(h)rí(hg)tu(hi)i(i) San(hi)cto.(h.) *(:) Sic(hf)ut(fh) e(h)rat(h') in(h) prin(h)cí(h')pi(h)o,(h.) (,) et(hg) nunc,(hi) et(i) sem(hi)per,(h.) (:) et(hf) in(fh) saé(h)cu(h)la(h') sae(h)cu(hhg)ló(ef)rum.(hg) A(f)men.(e.) (::)",
-    office: "an",
-    mode: "8",
-    books: ["lu", "gr"],
-    pages: { "gr": [{ page: "2*", sequence: 1, extent: 2 }], "lu": [{ page: "12", sequence: 1, extent: 1 }] },
   },
   {
     id: "gregobase:960",
@@ -10819,10 +10782,7 @@ const LU_DATA_1: ChantData[] = [
     mode: "4",
     books: ["lu", "la"],
     pages: { "la": [{ page: "560", sequence: 1, extent: 1 }], "lu": [{ page: "1016", sequence: 1, extent: 1 }] },
-  }
-];
-
-const LU_DATA_2: ChantData[] = [
+  },
   {
     id: "gregobase:2129",
     incipit: "Crudelis Herodes Deum",
@@ -10858,7 +10818,10 @@ const LU_DATA_2: ChantData[] = [
     mode: "4",
     books: ["lu", "la"],
     pages: { "la": [{ page: "418", sequence: 3, extent: 1 }], "lu": [{ page: "1100", sequence: 1, extent: 1 }] },
-  },
+  }
+];
+
+const LU_DATA_2: ChantData[] = [
   {
     id: "gregobase:2133",
     incipit: "O Rex gentium",
@@ -16222,10 +16185,7 @@ const LU_DATA_2: ChantData[] = [
     mode: "4",
     books: ["lu", "la"],
     pages: { "la": [{ page: "438", sequence: 2, extent: 1 }], "lu": [{ page: "714", sequence: 1, extent: 1 }] },
-  }
-];
-
-const LU_DATA_3: ChantData[] = [
+  },
   {
     id: "gregobase:2754",
     incipit: "Cum sublevasset",
@@ -16261,7 +16221,10 @@ const LU_DATA_3: ChantData[] = [
     mode: "7",
     books: ["lu", "la"],
     pages: { "la": [{ page: "594", sequence: 1, extent: 1 }], "lu": [{ page: "1325", sequence: 2, extent: 1 }] },
-  },
+  }
+];
+
+const LU_DATA_3: ChantData[] = [
   {
     id: "gregobase:2758",
     incipit: "Domum tuam Domine",
@@ -21625,10 +21588,7 @@ const LU_DATA_3: ChantData[] = [
     mode: "8",
     books: ["lu", "la"],
     pages: { "la": [{ page: "894.1", sequence: 1, extent: 1 }], "lu": [{ page: "1715", sequence: 2, extent: 1 }] },
-  }
-];
-
-const LU_DATA_4: ChantData[] = [
+  },
   {
     id: "gregobase:13128",
     incipit: "Pacem relinquo vobis",
@@ -21664,7 +21624,10 @@ const LU_DATA_4: ChantData[] = [
     mode: "1",
     books: ["lu", "la"],
     pages: { "la": [{ page: "222", sequence: 2, extent: 1 }], "lu": [{ page: "1081", sequence: 1, extent: 1 }] },
-  },
+  }
+];
+
+const LU_DATA_4: ChantData[] = [
   {
     id: "gregobase:13224",
     incipit: "Ecce vir Oriens",

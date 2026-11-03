@@ -3,8 +3,8 @@
   "map": {
     "dominica": {
       "tertia": "gregobase:4128",
-      "sexta": "gregobase:12983",
-      "nona": "gregobase:11782"
+      "sexta": "gregobase:3225",
+      "nona": "gregobase:3158"
     },
     "feria": {
       "tertia": "gregobase:4139",
@@ -19,17 +19,17 @@
     "quad": {
       "tertia": "gregobase:7493",
       "sexta": "gregobase:7492",
-      "nona": "gregobase:12080"
+      "nona": "gregobase:3168"
     },
     "quad5": {
       "tertia": "gregobase:15025",
       "sexta": "gregobase:4204",
-      "nona": "gregobase:13106"
+      "nona": "gregobase:716"
     },
     "pasc": {
       "tertia": "gregobase:9214",
       "sexta": "gregobase:9212",
-      "nona": "gregobase:13169"
+      "nona": "gregobase:3080"
     }
   }
 }

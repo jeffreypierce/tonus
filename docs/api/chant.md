@@ -36,8 +36,8 @@ propers, office, and psalter, plus the Nocturnale Romanum for the night office:
 
 | Source | Book                    | Edition        | Chants |
 | ------ | ----------------------- | -------------- | ------ |
-| `gr`   | Graduale Romanum        | Solesmes, 1961 | 1,373  |
-| `lu`   | The Liber Usualis       | Solesmes, 1961 | 2,446  |
+| `gr`   | Graduale Romanum        | Solesmes, 1961 | 1,369  |
+| `lu`   | The Liber Usualis       | Solesmes, 1961 | 2,442  |
 | `la`   | Liber antiphonarius     | Solesmes, 1960 | 2,506  |
 | `lh`   | Liber Hymnarius         | Solesmes, 1983 | 361    |
 | `am`   | Antiphonale Monasticum  | Solesmes, 1934 | 1,448  |
@@ -49,7 +49,7 @@ propers, office, and psalter, plus the Nocturnale Romanum for the night office:
 books themselves: tonus carries what they print, whether or not the calendar
 reaches it.
 
-The seven books list 9,743 rows for those 7,825 chants: a melody printed in two
+The seven books list 9,735 rows for those 7,825 chants: a melody printed in two
 books is stored once and listed under each, with each book's own page citation.
 
 `am` and `psm` are the monastic (Benedictine) books; the rest are
@@ -93,9 +93,9 @@ book's ledger:
 ```js
 tonus.corpus();
 // { count: 7825,      // chants tonus holds, each counted once
-//   listings: 9743,   // rows on the shelf — a chant in two books appears twice
+//   listings: 9735,   // rows on the shelf — a chant in two books appears twice
 //   total: 9796,     // what the books hold, before dedup
-//   genera: [ { office: "an", genus: "Antiphona", count: 3963 }, … ],
+//   genera: [ { office: "an", genus: "Antiphona", count: 3959 }, … ],
 //   modes:  [ { mode: "1", modus: "Modus I", count: 1505 }, … ],
 //   books:  [ …7 Corpus entries, in registry order ] }
 ```

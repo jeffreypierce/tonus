@@ -1,6 +1,5 @@
 // lh.ts — Liber Hymnarius 1983 corpus
 // Extracted from GregoBase (source ID 15) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
 // Chants: 359
 import type { Chant } from "./types.js";
 import type { ChantData } from "./gr.js";

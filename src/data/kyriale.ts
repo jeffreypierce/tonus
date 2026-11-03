@@ -1,6 +1,5 @@
 // kyriale.ts — Mass ordinary (kyriale) chants
 // Extracted from GregoBase (GR source ID 2) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
 // Entries: 120
 //
 // `mass` is one of the eighteen numbered Masses, read from the incipit, or null;

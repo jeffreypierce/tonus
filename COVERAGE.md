@@ -93,7 +93,7 @@ These are **returns, not distinct chants** — a psalm sung daily counts daily.
 That is why the office books dominate and the Graduale, sung once a day at
 Mass, sits low despite being among the largest books.
 
-The shipped corpus is 9,743 book listings over 7,825 distinct chants, across
+The shipped corpus is 9,735 book listings over 7,825 distinct chants, across
 seven books, carried whole. A chant with no day to be sung on is on the shelf
 and findable all the same.
 

@@ -1,7 +1,7 @@
 {
   "kind": "attestation",
   "provenance": "CANTUS chants.csv joined to sources.csv on srclink (100% of 888,010 rows; the siglum key resolves only 50.1%). century = earliest surviving manuscript witness — a terminus ante quem, NOT a composition date. Ids come from cantus-map.json (via: \"map\") and, gap-fill only, nocturnale-crosswalk.json (via: \"crosswalk\").",
-  "chants": 6222,
+  "chants": 6253,
   "byChant": {
     "gregobase:1": {
       "century": 15,
@@ -49163,6 +49163,14 @@
       "cantusId": "004616",
       "via": "crosswalk"
     },
+    "nocturnale:0202N2R2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 121,
+      "cursus": "both",
+      "cantusId": "007537",
+      "via": "crosswalk"
+    },
     "nocturnale:0211N2A1": {
       "century": 10,
       "latest": 16,
@@ -49177,6 +49185,22 @@
       "witnesses": 132,
       "cursus": "both",
       "cantusId": "006641",
+      "via": "crosswalk"
+    },
+    "nocturnale:0501N2R2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 113,
+      "cursus": "both",
+      "cantusId": "006402",
+      "via": "crosswalk"
+    },
+    "nocturnale:0503N1R2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 46,
+      "cursus": "both",
+      "cantusId": "006351",
       "via": "crosswalk"
     },
     "nocturnale:0503N2A": {
@@ -49209,6 +49233,14 @@
       "witnesses": 151,
       "cursus": "both",
       "cantusId": "001287",
+      "via": "crosswalk"
+    },
+    "nocturnale:0508N1R3": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 135,
+      "cursus": "both",
+      "cantusId": "006894",
       "via": "crosswalk"
     },
     "nocturnale:0508N3R2": {
@@ -49281,6 +49313,14 @@
       "witnesses": 120,
       "cursus": "both",
       "cantusId": "006854",
+      "via": "crosswalk"
+    },
+    "nocturnale:0908N1R3": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 109,
+      "cursus": "both",
+      "cantusId": "006781",
       "via": "crosswalk"
     },
     "nocturnale:1002N1R1": {
@@ -49371,6 +49411,14 @@
       "cantusId": "003287",
       "via": "crosswalk"
     },
+    "nocturnale:1225N2A2": {
+      "century": 9,
+      "latest": 16,
+      "witnesses": 139,
+      "cursus": "both",
+      "cantusId": "007338",
+      "via": "crosswalk"
+    },
     "nocturnale:1227N1R1": {
       "century": 10,
       "latest": 16,
@@ -49459,6 +49507,14 @@
       "cantusId": "006656",
       "via": "crosswalk"
     },
+    "nocturnale:A3F6R2": {
+      "century": 9,
+      "latest": 16,
+      "witnesses": 113,
+      "cursus": "both",
+      "cantusId": "007553",
+      "via": "crosswalk"
+    },
     "nocturnale:A3F7R1": {
       "century": 9,
       "latest": 16,
@@ -49489,6 +49545,14 @@
       "witnesses": 404,
       "cursus": "both",
       "cantusId": "001125",
+      "via": "crosswalk"
+    },
+    "nocturnale:APTPN1R2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 261,
+      "cursus": "both",
+      "cantusId": "007782",
       "via": "crosswalk"
     },
     "nocturnale:APTPN1R3": {
@@ -49529,6 +49593,14 @@
       "witnesses": 98,
       "cursus": "both",
       "cantusId": "001706",
+      "via": "crosswalk"
+    },
+    "nocturnale:CDEDN3R2": {
+      "century": 12,
+      "latest": 16,
+      "witnesses": 20,
+      "cursus": "monastic",
+      "cantusId": "007073",
       "via": "crosswalk"
     },
     "nocturnale:COPON3A2": {
@@ -49619,6 +49691,14 @@
       "cantusId": "006239",
       "via": "crosswalk"
     },
+    "nocturnale:H2F6N2R1": {
+      "century": 9,
+      "latest": 16,
+      "witnesses": 118,
+      "cursus": "both",
+      "cantusId": "007438",
+      "via": "crosswalk"
+    },
     "nocturnale:H2F6N3A2": {
       "century": 10,
       "latest": 16,
@@ -49641,6 +49721,14 @@
       "witnesses": 92,
       "cursus": "both",
       "cantusId": "001098",
+      "via": "crosswalk"
+    },
+    "nocturnale:MUVMHb": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 435,
+      "cursus": "both",
+      "cantusId": "008411",
       "via": "crosswalk"
     },
     "nocturnale:MUXNN1R1": {
@@ -49675,12 +49763,148 @@
       "cantusId": "001131",
       "via": "crosswalk"
     },
+    "nocturnale:ODEFIP": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
     "nocturnale:ODEFN1R2": {
       "century": 10,
       "latest": 17,
       "witnesses": 71,
       "cursus": "both",
       "cantusId": "007477",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP2d": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP3c": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP3c2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP3e": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP4d": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP4d2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP4e": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP4g": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP5g": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP6a": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP6f": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP6f2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP6f3": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP7a": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP7g": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
+      "via": "crosswalk"
+    },
+    "nocturnale:ORIP7g2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 149,
+      "cursus": "both",
+      "cantusId": "001179",
       "via": "crosswalk"
     },
     "nocturnale:ORTDa": {
@@ -49723,6 +49947,22 @@
       "cantusId": "001098",
       "via": "crosswalk"
     },
+    "nocturnale:P3N3R2": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 261,
+      "cursus": "both",
+      "cantusId": "007782",
+      "via": "crosswalk"
+    },
+    "nocturnale:P4F2R1": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 98,
+      "cursus": "both",
+      "cantusId": "006438",
+      "via": "crosswalk"
+    },
     "nocturnale:P5F5N3A1": {
       "century": 10,
       "latest": 17,
@@ -49753,6 +49993,14 @@
       "witnesses": 21,
       "cursus": "both",
       "cantusId": "007489",
+      "via": "crosswalk"
+    },
+    "nocturnale:Q4N3R3": {
+      "century": 10,
+      "latest": 16,
+      "witnesses": 102,
+      "cursus": "both",
+      "cantusId": "006138",
       "via": "crosswalk"
     },
     "nocturnale:Q5I": {

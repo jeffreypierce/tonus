@@ -578,7 +578,7 @@ interface CadentiaSpecies {
 The denominator ships beside the table:
 
 ```ts
-CADENTIAE_POPULATION.ends;   // 66565 — all phrase-ends, sung corpus
+CADENTIAE_POPULATION.ends;   // 66562 — all phrase-ends, sung corpus
 CADENTIAE_POPULATION.byMode; // the same total per mode digit
 ```
 

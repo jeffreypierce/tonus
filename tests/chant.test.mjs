@@ -419,10 +419,10 @@ describe("the shelf without Hildegard, and what her books left behind", () => {
     assert.ok(!getCorpus().books.some((b) => b.code === "sym" || b.code === "ov"));
   });
 
-  test("the Gregorian shelf is 7,825 chants over 9,743 listings", () => {
+  test("the Gregorian shelf is 7,825 chants over 9,735 listings", () => {
     const L = getCorpus();
     assert.equal(L.count, 7825);
-    assert.equal(L.listings, 9743);
+    assert.equal(L.listings, 9735);
   });
 
   test("a transposed mode still reads as its mode, transpositus", () => {
@@ -947,13 +947,17 @@ describe("QA — the query contract at every chant door", () => {
   });
 });
 
-describe("QA — the four ids both the shelf and the Kyriale hold", () => {
+describe("QA — the sprinkle antiphons are the Kyriale's alone", () => {
+  // The Liber Usualis prints the Asperges, its two ad libitum settings and the
+  // Vidi aquam as antiphons; the Kyriale as the sprinkling rite. The corpus
+  // leaves them to the Kyriale, so one id resolves to one record, and the
+  // shelf's office door no longer finds them.
   for (const id of ["gregobase:497", "gregobase:905", "gregobase:142", "gregobase:958"]) {
-    test(`${id} resolves to the shelf's record, and to the Kyriale's under ordinary`, () => {
-      const [shelf] = getChants({ id });
-      assert.equal(getChants({ id }).length, 1);
-      assert.equal(shelf.office, "an");
-      assert.equal(getChants({ id, office: "an" }).length, 1, "the shelf's own office finds it");
+    test(`${id} resolves once, to the Kyriale's record`, () => {
+      const all = getChants({ id });
+      assert.equal(all.length, 1);
+      assert.equal(all[0].office, "ky");
+      assert.equal(getChants({ id, office: "an" }).length, 0);
       const ord = getChants({ id, ordinary: ["as", "va"] });
       assert.equal(ord.length, 1);
       assert.ok(["as", "va"].includes(ord[0].ordinary));

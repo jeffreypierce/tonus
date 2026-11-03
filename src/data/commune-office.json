@@ -65,7 +65,7 @@
       },
       "nona": {
         "respBreve": [
-          "gregobase:13112"
+          "gregobase:3166"
         ]
       }
     },
@@ -477,7 +477,7 @@
       },
       "nona": {
         "respBreve": [
-          "gregobase:13112"
+          "gregobase:3166"
         ]
       }
     },
@@ -496,9 +496,9 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:12701",
+          "gregobase:2510",
           "nocturnale:APTPN2A",
-          "gregobase:11765",
+          "gregobase:2680",
           "gregobase:10111"
         ],
         "invitatorium": [
@@ -511,7 +511,7 @@
           "nocturnale:APTPN1R1",
           "nocturnale:APTPN1R2",
           "nocturnale:APTPN1R3",
-          "gregobase:12701",
+          "gregobase:2510",
           "nocturnale:APTPN2R2",
           "nocturnale:APTPN2R3",
           "nocturnale:APTPN3R1",
@@ -546,9 +546,9 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:12701",
+          "gregobase:2510",
           "nocturnale:APTPN2A",
-          "gregobase:11765",
+          "gregobase:2680",
           "gregobase:10111"
         ],
         "invitatorium": [
@@ -561,7 +561,7 @@
           "nocturnale:APTPN1R1",
           "nocturnale:APTPN1R2",
           "nocturnale:APTPN1R3",
-          "gregobase:12701",
+          "gregobase:2510",
           "nocturnale:APTPN2R2",
           "nocturnale:APTPN2R3",
           "nocturnale:APTPN3R1",
@@ -587,7 +587,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -596,7 +596,7 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:11741",
+          "gregobase:2340",
           "nocturnale:UMEXN1A1",
           "nocturnale:UMEXN1A2",
           "nocturnale:UMEXN1A3",
@@ -616,8 +616,8 @@
           "gregobase:10101"
         ],
         "responsories": [
-          "gregobase:11741",
-          "gregobase:12027",
+          "gregobase:2340",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "nocturnale:UMEXN2R2",
@@ -631,7 +631,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -666,11 +666,11 @@
         ],
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ],
         "responsories": [
           "nocturnale:MRTPN2R2",
-          "gregobase:11765"
+          "gregobase:2680"
         ]
       },
       "laudes": {
@@ -685,7 +685,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -694,7 +694,7 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:11741",
+          "gregobase:2340",
           "nocturnale:UMEXN1A1",
           "nocturnale:UMEXN1A2",
           "nocturnale:UMEXN1A3",
@@ -714,8 +714,8 @@
           "gregobase:10101"
         ],
         "responsories": [
-          "gregobase:11741",
-          "gregobase:12027",
+          "gregobase:2340",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "nocturnale:UMEXN2R2",
@@ -729,7 +729,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -758,7 +758,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -767,7 +767,7 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:11741",
+          "gregobase:2340",
           "nocturnale:UMEXN1A1",
           "nocturnale:UMEXN1A2",
           "nocturnale:UMEXN1A3",
@@ -787,8 +787,8 @@
           "gregobase:10101"
         ],
         "responsories": [
-          "gregobase:11741",
-          "gregobase:12027",
+          "gregobase:2340",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "nocturnale:UMEXN2R2",
@@ -802,7 +802,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -837,11 +837,11 @@
         ],
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ],
         "responsories": [
           "nocturnale:MRTPN2R2",
-          "gregobase:11765"
+          "gregobase:2680"
         ]
       },
       "laudes": {
@@ -856,7 +856,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -865,7 +865,7 @@
       },
       "matutinum": {
         "antiphons": [
-          "gregobase:11741",
+          "gregobase:2340",
           "nocturnale:UMEXN1A1",
           "nocturnale:UMEXN1A2",
           "nocturnale:UMEXN1A3",
@@ -885,8 +885,8 @@
           "gregobase:10101"
         ],
         "responsories": [
-          "gregobase:11741",
-          "gregobase:12027",
+          "gregobase:2340",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "nocturnale:UMEXN2R2",
@@ -900,7 +900,7 @@
           "gregobase:8532",
           "gregobase:4202",
           "gregobase:8539",
-          "gregobase:11973",
+          "gregobase:2466",
           "gregobase:8780"
         ],
         "hymnus": [
@@ -935,11 +935,11 @@
         ],
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ],
         "responsories": [
           "nocturnale:MRTPN2R2",
-          "gregobase:11765"
+          "gregobase:2680"
         ]
       },
       "laudes": {
@@ -967,17 +967,17 @@
         ],
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701",
-          "gregobase:11765",
+          "gregobase:2510",
+          "gregobase:2680",
           "gregobase:10111"
         ],
         "responsories": [
           "nocturnale:MRTPN2R2",
-          "gregobase:11765",
+          "gregobase:2680",
           "nocturnale:APTPN1R1",
           "nocturnale:APTPN1R2",
           "nocturnale:APTPN1R3",
-          "gregobase:12701",
+          "gregobase:2510",
           "nocturnale:APTPN3R1",
           "nocturnale:APTPN3R2"
         ]
@@ -1001,7 +1001,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ]
       },
       "matutinum": {
@@ -1036,7 +1036,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ],
         "hymnus": [
           "gregobase:10560"
@@ -1064,7 +1064,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ]
       },
       "matutinum": {
@@ -1099,7 +1099,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ],
         "hymnus": [
           "gregobase:10560"
@@ -1130,7 +1130,7 @@
       "matutinum": {
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ]
       },
       "laudes": {
@@ -1145,7 +1145,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ]
       },
       "matutinum": {
@@ -1180,7 +1180,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ],
         "hymnus": [
           "gregobase:10560"
@@ -1211,7 +1211,7 @@
       "matutinum": {
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ]
       },
       "laudes": {
@@ -1226,7 +1226,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ]
       },
       "matutinum": {
@@ -1261,7 +1261,7 @@
           "gregobase:4231",
           "gregobase:8774",
           "gregobase:8776",
-          "gregobase:13045"
+          "gregobase:2051"
         ],
         "hymnus": [
           "gregobase:10560"
@@ -1292,7 +1292,7 @@
       "matutinum": {
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ]
       },
       "laudes": {
@@ -1310,11 +1310,11 @@
       "matutinum": {
         "antiphons": [
           "nocturnale:APTPN2A",
-          "gregobase:12701"
+          "gregobase:2510"
         ],
         "responsories": [
           "nocturnale:MRTPN2R2",
-          "gregobase:11765"
+          "gregobase:2680"
         ]
       },
       "laudes": {
@@ -1465,6 +1465,7 @@
           "gregobase:11839"
         ],
         "responsories": [
+          "nocturnale:1227N2R3",
           "gregobase:18139",
           "gregobase:3026",
           "nocturnale:COPON2R1",
@@ -1521,6 +1522,9 @@
       "matutinum": {
         "antiphons": [
           "gregobase:11690"
+        ],
+        "responsories": [
+          "nocturnale:1227N2R3"
         ]
       }
     },
@@ -1667,7 +1671,7 @@
           "gregobase:8510"
         ],
         "responsories": [
-          "gregobase:12027",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "gregobase:18214",
@@ -1724,7 +1728,7 @@
           "gregobase:2633"
         ],
         "responsories": [
-          "gregobase:12027",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "gregobase:18214",
@@ -1769,7 +1773,8 @@
           "gregobase:18139"
         ],
         "responsories": [
-          "gregobase:12027",
+          "nocturnale:1227N2R3",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "gregobase:18214",
@@ -1826,7 +1831,7 @@
           "gregobase:8510"
         ],
         "responsories": [
-          "gregobase:12027",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "gregobase:18214",
@@ -1874,7 +1879,7 @@
           "gregobase:8510"
         ],
         "responsories": [
-          "gregobase:12027",
+          "gregobase:3073",
           "nocturnale:CONPN1R3",
           "nocturnale:UMEXN2R1",
           "gregobase:18214",
@@ -2356,7 +2361,7 @@
           "gregobase:9093",
           "gregobase:9094",
           "gregobase:9095",
-          "gregobase:12668",
+          "gregobase:2253",
           "gregobase:9096"
         ]
       }

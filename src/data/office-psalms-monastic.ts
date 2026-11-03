@@ -1,7 +1,6 @@
 // office-psalms-monastic.ts — monastic little-hours psalmody
 // Extracted from Divinum Officium (Psalterium, [Monastic_]/[Monastic] sections)
 // by scripts/extract-office-psalms.mjs
-// Generated: 2026-07-28T18:55:33.685Z
 // Entries: 18
 //
 // The Benedictine little-hours psalm distribution: the little hours are

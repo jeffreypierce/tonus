@@ -1,6 +1,5 @@
 // corpus-overlap.ts — pre-dedup chant-count relationships between the books
 // Extracted from GregoBase (chant-id sets) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
 //
 // tonus stores one record per chant, owned by the first book in PRIMARY_ORDER
 // that prints it, so a book's STORED count is less than what it LISTS. This

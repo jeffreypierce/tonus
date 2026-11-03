@@ -1,6 +1,5 @@
 // gr.ts — Graduale Romanum 1961 corpus
 // Extracted from GregoBase (source ID 2) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
 // Chants: 425
 import type { Chant, OfficeCode } from "./types.js";
 

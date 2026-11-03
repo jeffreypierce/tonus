@@ -1,6 +1,5 @@
 // la.ts — Liber antiphonarius 1960 corpus (Roman office)
 // Extracted from GregoBase (source ID 48) by scripts/extract-gregobase.mjs
-// Generated: 2026-10-29T16:15:16.302Z
 // Chants: 1429
 import type { Chant } from "./types.js";
 import type { ChantData } from "./gr.js";

@@ -6,11 +6,11 @@ All notable changes to tonus. Newest first.
 
 A QA pass over the whole library: the code against received theory, the docs
 against the code. Most entries change output; under 0.x the next release is a
-minor. **Re-bake owed in tonus-corpus:** the parser changes move 222 of the
-7,718 shipped census blocks (`tests/census.test.mjs` holds the drift at a
-fixed ceiling until then), and CADENTIAE should be re-mined on the new engine.
-orreliquum must re-vendor: the Guidonian table, `modus()` and `MODES.ambitus`
-changed.
+minor. The corpus is re-extracted and the census and CADENTIAE re-baked on
+this engine: the parser changes moved 222 of the 7,718 census blocks, the
+calendar fixes place six more chants (1,975 → 1,981), and the catalogue reads
+66,562 phrase-ends (three fewer). orreliquum must re-vendor: the Guidonian
+table, `modus()` and `MODES.ambitus` changed.
 
 ### Calendar
 
@@ -60,7 +60,8 @@ changed.
 - Psalmody: the intonation opens the first verse only (every verse of the
   Benedictus and Magnificat); the flex is sung, and † ‡ + are no longer sung
   as syllables. Pointing is by syllable count; the docs say so.
-- The four ids the shelf shares with the Kyriale resolve to the shelf record.
+- The sprinkle antiphons (Asperges, its ad libitum settings, Vidi aquam) are
+  the Kyriale's alone; the shelf no longer lists them twice (9,735 listings).
 
 ### Tuning
 

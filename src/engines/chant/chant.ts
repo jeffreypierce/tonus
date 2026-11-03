@@ -164,12 +164,11 @@ const KYRIALE_CHANTS: Chant[] = KYRIALE.map(entryToOrdinaryChant);
 /** Everything nameable: the shelf, plus the ordinary that no shelf holds. */
 const ADDRESSABLE: Chant[] = [...CORPUS, ...KYRIALE_CHANTS];
 
-// ONE record per id, the SHELF's first. Four ids are both a shelf listing and
-// a Kyriale entry (the Asperges, its two ad libitum settings, the Vidi aquam:
-// the Liber Usualis prints them as antiphons, the Kyriale as the sprinkling
-// rite). Built last-wins over ADDRESSABLE, the index handed back the Kyriale
-// record, so `cantus({ id, office: "an" })` found nothing the shelf plainly
-// holds. The shelf record answers an id; the Kyriale's answers the `ordinary`
+// ONE record per id, the SHELF's first. The corpus emits each id once (the
+// sprinkle antiphons, which the Liber Usualis prints as antiphons and the
+// Kyriale as the sprinkling rite, are the Kyriale's alone), so the order only
+// matters should a shelf listing and a Kyriale entry share an id again: then
+// the shelf record answers the id, and the Kyriale's answers the `ordinary`
 // door, which reads its own pool (see getChants).
 let _byId: Map<string, Chant> | null = null;
 function byId(): Map<string, Chant> {
