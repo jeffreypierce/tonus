@@ -2,7 +2,7 @@
 
 All notable changes to tonus. Newest first.
 
-## Unreleased
+## 0.18.0 — 2026-11-03
 
 A QA pass over the whole library: the code against received theory, the docs
 against the code. Most entries change output; under 0.x the next release is a
