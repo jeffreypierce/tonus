@@ -21,13 +21,13 @@ import tonus from "tonus";
 | Method                           | Page                    | Returns                                                 |
 | -------------------------------- | ----------------------- | ------------------------------------------------------- |
 | `tonus.festum(query?)`           | [calendar](calendar.md) | `Feast[]` — liturgical calendar lookup                  |
-| `tonus.pascha(year)`             | [calendar](calendar.md) | `Pascha` — the movable anchors of a liturgical year     |
-| `tonus.cantus(query?)`           | [chant](chant.md)       | `Chant[]` — cross-corpus chant retrieval / GABC parsing |
+| `tonus.pascha(year)`             | [calendar](calendar.md) | `Pascha` — the anchors of a civil year                  |
+| `tonus.cantus(query)`            | [chant](chant.md)       | `Chant[]` — cross-corpus chant retrieval / GABC parsing |
 | `tonus.corpus(code?)`            | [chant](chant.md)       | `Corpus` — a book's ledger; no arg → the whole shelf    |
-| `tonus.proprium(query?)`         | [chant](chant.md)       | `Chant[]` — Mass propers                                |
-| `tonus.ordinarium(query?)`       | [chant](chant.md)       | `OrdinaryChant[]` — Kyriale                             |
-| `tonus.officium(query?)`         | [chant](chant.md)       | `Chant[]` — Divine Office hours                         |
-| `tonus.psalmus(query?)`          | [chant](chant.md)       | `Chant[]` — intoned psalm verses                        |
+| `tonus.proprium(query)`          | [chant](chant.md)       | `Chant[]` — Mass propers                                |
+| `tonus.ordinarium(query)`        | [chant](chant.md)       | `OrdinaryChant[]` — Kyriale                             |
+| `tonus.officium(query)`          | [chant](chant.md)       | `Chant[]` — Divine Office hours                         |
+| `tonus.psalmus(query)`           | [chant](chant.md)       | `Chant[]` — intoned psalm verses                        |
 | `tonus.temperamentum(input?)`    | [tuning](tuning.md)     | `Temperamentum` — tuning context                        |
 | `tonus.notatio(chant, opts?)`    | [score](score.md)       | `Score` — GABC → musical score                          |
 | `tonus.inscriptio(score, opts?)` | [score](score.md)       | `Inscriptio` — `{ svg, geometry }`, the score drawn     |
@@ -35,10 +35,15 @@ import tonus from "tonus";
 
 ### Query and builder functions
 
-**Query functions** (`festum`, `pascha`, `cantus`,
-`corpus`, `proprium`, `ordinarium`, `officium`, `psalmus`) name what you want and return arrays. Empty matches
-return `[]`, never `null`. Calendar results sort `day asc, dignity desc`;
-chant results sort by rank then incipit.
+**Query functions** (`festum`, `cantus`, `proprium`, `ordinarium`,
+`officium`, `psalmus`) name what you want and return arrays. Empty matches
+return `[]`, never `null`. Calendar results sort by day, then by precedence;
+`cantus` results sort by incipit; the day verbs (`proprium`, `ordinarium`,
+`officium`) keep the order the liturgy sings, and any of them takes `sort`.
+
+**Lookups** (`pascha` and `corpus`) take the query form but return one record,
+not an array. `pascha(year)` returns the year's `Pascha`. `corpus(code)` returns
+one book's `Corpus`, and `corpus()` the whole shelf's `CorpusLedger`.
 
 **Builder functions** (`temperamentum`,
 `notatio`, and `inscriptio`) construct and return context objects, and throw
@@ -52,7 +57,7 @@ Context objects can be passed back into query functions as filters:
 
 ```js
 const feasts = tonus.festum({ season: "pasc" });
-tonus.proprium({ feast: feasts, office: "an" });
+tonus.proprium({ feast: feasts, office: "in" });
 
 const t = tonus.temperamentum({ tuning: "pythagorean" });
 t.nota("D4");
@@ -78,7 +83,7 @@ table of codes or English keeps English.
 | -------------- | --------------------------------------------------------------- |
 | `SEASON_LABEL` | season code → English display label (`adv` → "Advent")          |
 | `TEMPORA`      | season code → the Latin tempus name (`adv` → "Tempus Adventus") |
-| `GRADE_ORDER`  | the fourteen grades in precedence order (sort by `indexOf`)     |
+| `GRADE_ORDER`  | the fourteen grades in dignity order (sort by `indexOf`)        |
 | `GRADUS`       | grade code → the Latin rank name                                |
 
 **Chant**
@@ -97,7 +102,7 @@ table of codes or English keeps English.
 | Export                 | What it holds                                                                                         |
 | ---------------------- | ----------------------------------------------------------------------------------------------------- |
 | `MODES`                | the eight modes' doctrine: final, tenor, ambitus, reciting notes, modulations                         |
-| `TONES`                | the psalm tones (Graduale Romanum appendix), with their differentiae                                  |
+| `TONES`                | the psalm tones (the Toni Communes of the Liber Usualis), with their differentiae                     |
 | `CADENTIAE`            | the **mined** cadence catalogue (`CadentiaGenus`) — genera, their species, share, finality, per mode  |
 | `CADENTIAE_POPULATION` | the denominator behind every `share`: all phrase-ends, and the same total per mode                    |
 | `CADENTIA_LABEL`       | the English of every word a cadence's `nomen` can contain (`cadens` → "falling a step onto")          |
@@ -118,8 +123,8 @@ is for.
 | `CENSUS_ORDER`  | every censused chant id, in block order — so membership is a lookup, not a `try/catch`                 |
 | `CENSUS_DICTIONARIES` | `{ trigrams, cadences }`: the fifteen keys each of those groups counts, in slot order; slot sixteen is "other" |
 
-Use these to pool blocks without reproducing the distance rule. See [the census
-contract](census.md#distance-is-cosine-per-field-group).
+Use these to pool blocks under the census's own distance rule. See [pooling
+blocks](census.md#pooling-blocks--the-distance-rule).
 
 ## The entries
 
@@ -150,8 +155,9 @@ signatures name them. What moved off is what only a caller already **holding** a
 Each entry also surfaces types that were reachable through a signature but
 nameable nowhere: `ChantSource` and `OfficeCode` (the codes `cantus({ source })`
 and `office` take), `Theme` and `TrackName` (what an `opts` bag accepts), and
-`CENSUS_BLOCK_FLOATS` (the stride a caller decoding a block had to get by
-counting `CENSUS_GROUPS`). That drift — a value you must pass but cannot name —
+`CENSUS_BLOCK_FLOATS` (the width of one census block, the frame
+`CENSUS_GROUPS`' offsets index into; the blocks themselves are not exported,
+and `census` returns each group's values). That drift — a value you must pass but cannot name —
 is what the entries exist to stop.
 
 ## Full contents
@@ -173,7 +179,7 @@ the list resolve their pitches through the ones before.
 - [Psalm tones — `tonus`](tuning.md#psalm-tones--tonus)
 - [Theory & Context](tuning.md#theory--context) · [Sources](tuning.md#sources)
 
-**[Calendar](calendar.md)** — the Tridentine calendar against Julian/Gregorian-computus Easter.
+**[Calendar](calendar.md)** — the Divino Afflatu Roman calendar against Julian/Gregorian-computus Easter.
 
 - [The day's feasts — `festum`](calendar.md#the-days-feasts--festum)
 - [Rank — `ritus` and `grade`](calendar.md#rank--ritus-and-grade)
@@ -208,15 +214,14 @@ the list resolve their pitches through the ones before.
 
 **[Census](census.md)** — one chant measured against the corpus that holds it.
 
-- [The method](census.md#the-method)
-- [What a block holds](census.md#what-a-block-holds)
-- [How the measurement works](census.md#how-the-measurement-works)
-- [Distance is cosine per field group](census.md#distance-is-cosine-per-field-group)
-- [Profile and typicality](census.md#profile-and-typicality)
-- [Balance — distance and deviance](census.md#balance--distance-and-deviance)
-- [Neighbors, and `by`](census.md#neighbors-and-by)
-- [The era view](census.md#the-era-view)
-- [What the census is not](census.md#what-the-census-is-not)
+- [Censusing a chant — `census`](census.md#censusing-a-chant--census)
+- [Reading the profile — `profile`](census.md#reading-the-profile--profile) · [What a block holds](census.md#what-a-block-holds) · [Typicality](census.md#typicality)
+- [Measuring balance — `balance`](census.md#measuring-balance--balance)
+- [Finding neighbors — `by` and `k`](census.md#finding-neighbors--by-and-k) · [Ties](census.md#ties)
+- [Restricting to an era — `before`](census.md#restricting-to-an-era--before)
+- [Censusing a composed chant — `score`](census.md#censusing-a-composed-chant--score)
+- [Pooling blocks — the distance rule](census.md#pooling-blocks--the-distance-rule)
+- [Theory & Context](census.md#theory--context) · [Sources](census.md#sources)
 
 ## Conventions
 
@@ -260,18 +265,33 @@ an ensemble) it is seeded, so the same seed yields byte-identical output.
 - Query functions return `[]` on no match, never throw. But an **empty or
   unknown-key query** throws (a mistyped filter is a bug, not an empty result):
   `festum({ month: 12 })` and `cantus({})` throw rather than silently resolving a
-  plausible-looking answer.
+  plausible-looking answer. Every chant verb (`cantus`, `proprium`,
+  `ordinarium`, `officium`, `psalmus`) shares one door: a query whose every
+  filter is empty (`{ sort: "id" }`) throws too, and so does a value outside its
+  vocabulary (`sort`, `cursus`, an `ordinary` code, a psalm tone's `mode` or
+  `differentia`).
+- Two empty queries have a sanctioned default instead. `festum()` and
+  `festum({})` answer for the epoch date, 1 June 991 (see [Dates](#dates)).
+  `corpus()` and `corpus({})` return the whole shelf's ledger.
 - Builder functions throw `Error` with a descriptive message on invalid input.
 - `notatio` throws on invalid `Chant` input.
-- `inscriptio` throws on a non-`Score` argument or an unknown notation species.
+- `inscriptio` throws on a non-`Score` argument, an unknown option key, or an
+  invalid option value (an unknown notation, accidental channel, scale, track or
+  theme role; a non-positive `width` or numeric `scale`), and on `accidentals:
+  "heji"` or `"cents"` under quadrata.
 - `temperamentum.tonus()` throws if `mode` is `"auto"`. Mode must be set
   explicitly.
-- Malformed `comma`, ratio, or Scala input throws `RangeError`; custom scales
-  must supply 7 or 12 steps, beginning at `1/1` (a degree list) or ending at
-  `2/1` (Scala convention).
+- `temperamentum` throws on an unknown option key. A malformed or
+  out-of-range `comma` (outside [0, 1]), `root` (not an integer 0–11), `a4`
+  (not positive), `transpose` (not an integer), a ratio that is not a positive
+  number, an empty `scale`, or a malformed Scala file throws `RangeError`;
+  custom scales must supply 7 or 12 steps, beginning at `1/1` (a degree list)
+  or ending at `2/1` (Scala convention). A non-positive frequency throws
+  `RangeError`, and so does a differentia the tone does not have.
 - `pascha` throws `RangeError` on a non-finite year.
-- `census` throws on an id with no block (the census covers only the chants
-  tonus ships) and on an unknown query key or field group.
+- `corpus` throws on an unknown book code or query key.
+- `census` throws on an id with no block (the census covers every shipped
+  chant but the _Toni Communes_) and on an unknown query key or field group.
 
 ### The bibliography — [`BIBLIOGRAPHY.md`](https://github.com/jeffreypierce/tonus/blob/main/BIBLIOGRAPHY.md)
 
