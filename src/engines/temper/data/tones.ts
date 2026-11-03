@@ -26,8 +26,11 @@
 //     antiphons [biblio: nocturnale-romanum], which print the same melodies
 //     under the same codes (lowercase there: "1d", "2d", "8g").
 // Tones III, IV E, V and VI have no pointed verse in the corpus. Their
-// intonations and mediants are the LU table's, transcribed without a
-// cross-check here; tone IV's mediant is IV A*'s attested one a fourth lower.
+// intonations and mediants are read from the LU's table of the tones (pp.
+// 113–116; the third tone's g² termination too), checked against the print on
+// 2026-11-03; tone IV's mediant is also IV A*'s attested one a fourth lower.
+// The table's hollow notes (the extra note of a dactylic cadence) are not
+// carried, as the Euouae readings omit them.
 //
 // The flex drops a whole tone from the tenor, or a minor third where a
 // semitone lies below it (c → a, F → D), as the corpus's flexes do.
@@ -109,13 +112,14 @@ export const TONES: PsalmTone[] = [
     tenor: c,
     intonation: [G, a, c],          // g a-c
     flex: [c, a],
-    mediant: [d, c],
+    mediant: [d, c, b, a],          // d c | b-a: two accents, the second a clivis
     defaultDiff: "3a",
     differentiae: [
       { code: "3a",  termination: [a, c, b, a] },
       { code: "3a2", termination: [c, b, a, b, a, G, a] },
       { code: "3b",  termination: [a, c, b] },
       { code: "3g",  termination: [c, b, a, b, a, G] },
+      { code: "3g2", termination: [a, c, b, a, G] },  // LU p. 114; no corpus antiphon carries it
     ],
   },
 
@@ -157,7 +161,9 @@ export const TONES: PsalmTone[] = [
     tenor: a,
     intonation: [F, G, a],          // f g-a
     flex: [a, G],
-    mediant: [G, a, a],             // preparatory g, accent a
+    mediant: [bb, a, G, a],         // b♭ a | g a: two accents, as tone I's. The
+                                    // LU's "another formula" (g a f, one accent
+                                    // with a preparatory) is not carried.
     defaultDiff: "6F",
     differentiae: [
       { code: "6F",  termination: [F, G, a, G, F] },

@@ -62,6 +62,27 @@ describe("TONES — the Toni Communes", () => {
     assert.equal(spn(t(8).terminatio), "B3 C4 A3 G3");
   });
 
+  test("the tones without a pointed verse read as the LU table prints them (pp. 113–116)", () => {
+    const t = (n, diff) => tonus.temperamentum({ mode: n }).tonus(diff ? { differentia: diff } : undefined);
+    const spn = (ps) => ps.map((p) => p.spn).join(" ");
+    // Third tone (p. 114): g a-c | c→a | d (c) c (c) b-a | g²: a c b (g) g
+    assert.equal(spn(t(3).intonatio), "G3 A3 C4");
+    assert.equal(spn(t(3).mediatio), "D4 C4 B3 A3");
+    assert.equal(spn(t(3, "3g2").terminatio), "A3 C4 B3 A3 G3");
+    // Fourth tone (p. 115): a g-a | a→g | g a b (a) a | E: g a b-a (g) g-f e
+    assert.equal(spn(t(4).intonatio), "A3 G3 A3");
+    assert.equal(spn(t(4).mediatio), "G3 A3 B3 A3");
+    assert.equal(spn(t(4, "4E").terminatio), "G3 A3 B3 A3 G3 F3 E3");
+    // Fifth tone (p. 115): f a c | c→a | d (c) c | d (b) b c (a) a
+    assert.equal(spn(t(5).intonatio), "F3 A3 C4");
+    assert.equal(spn(t(5).mediatio), "D4 C4");
+    assert.equal(spn(t(5).terminatio), "D4 B3 C4 A3");
+    // Sixth tone (p. 116), the first formula: f g-a | a→g | b♭ (a) a g (a) a | f g-a g (f) f
+    assert.equal(spn(t(6).intonatio), "F3 G3 A3");
+    assert.equal(spn(t(6).mediatio), "Bb3 A3 G3 A3");
+    assert.equal(spn(t(6).terminatio), "F3 G3 A3 G3 F3");
+  });
+
   test("IV A sings the transposed tone, on the tenor d", () => {
     const tn = tonus.temperamentum({ mode: 4 }).tonus({ differentia: "4A" });
     assert.equal(tn.tenor.spn, "D4");

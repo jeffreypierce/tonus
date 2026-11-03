@@ -67,9 +67,10 @@ changed.
 - **Breaking:** the psalm tones re-transcribed from the Liber Usualis, from the
   corpus's pointed psalms and Euouae endings. Tenors agree with `MODES`, every
   termination ends on the note its code names, and the differentia codes are
-  the LU's (unknown codes throw). Tones III, IV E, V and VI intonations and
-  mediants are not corpus-attested and await a check against LU pp. 112–117.
-  No solemn mediants are transcribed.
+  the LU's (unknown codes throw). Tones III, IV E, V and VI have no pointed
+  verse in the corpus; their intonations and mediants are read from the LU
+  table (pp. 113–116), which also gives tone III its g² ending. No solemn
+  mediants are transcribed.
 - **Breaking:** the Guidonian cc, dd and ee have no hexachordum naturale;
   `modus()` sits in the C3 frame `gamut()` uses and reads roles against its own
   mode; `MODES.ambitus` is Rockstro's one-octave Range.
