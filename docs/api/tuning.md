@@ -630,9 +630,25 @@ t.tonus({ differentia: "1f" }).terminatio; // [G3, F3, G3, A3, G3, F3]
 ```
 
 Each formula is the cadence's pitch sequence, a neume on one syllable
-appearing as its notes in order (tone I's accented g-a). Which syllable takes
-which note is the office of [`tonus.psalmus`](chant.md#psalms--psalmus), which
-returns GABC-encoded verses pointed to the tone.
+appearing as its notes in order (tone I's accented g-a). The `TONES` table
+carries each formula's pointing beside it, read from the Liber's table of the
+tones (pp. 113–117): `mediantPointing` on the tone (and on the 4A endings,
+beside their own mediant), and `terminationPointing` on each differentia.
+
+```ts
+interface Pointing {
+  syllables: number[];       // notes per syllable over a spondaic ending
+  accents: CadenceAccent[];  // earlier first; the groups before the first are preparatory
+}
+interface CadenceAccent {
+  note: number;              // index of the accented note in the formula
+  dactyl: number | null;     // the extra (hollow) note a dactyl adds after it
+  anticipated?: boolean;     // that note is sung on the accent, before the clivis
+}
+```
+
+[`tonus.psalmus`](chant.md#psalms--psalmus) reads the pointing to lay each
+cadence on the text's accents.
 
 A differentia code is the mode, then the letter of the termination's last
 note: `1g` ends on g, `8c` on c. A capital marks an ending on the mode's final

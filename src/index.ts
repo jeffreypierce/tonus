@@ -80,7 +80,7 @@ export { MISSAE } from "./engines/chant/data/masses.js";  // mass number → Lat
 // temper — modes, tones, cadences
 export { MODES } from "./engines/temper/data/modes.js";
 export { TONES } from "./engines/temper/data/tones.js";
-export type { PsalmTone, Differentia } from "./engines/temper/data/tones.js";
+export type { PsalmTone, Differentia, Pointing, CadenceAccent } from "./engines/temper/data/tones.js";
 export { CADENTIAE, CADENTIAE_POPULATION } from "./data/cadentiae.js";
 export type { CadentiaGenus, CadentiaSpecies } from "./data/cadentiae.js";
 // CADENTIA_LABEL glosses every word a cadence's `nomen` can contain — the

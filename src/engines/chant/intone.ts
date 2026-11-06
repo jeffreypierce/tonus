@@ -8,22 +8,30 @@
 // says which verse that is through the `intonation` option (psalm.ts decides);
 // `inDirectum` recites straight through with no mediant.
 //
-// THE POINTING IS BY SYLLABLE COUNT, NOT BY ACCENT. Each cadence takes as many
-// syllables from the end of its half-verse as the tone has notes, one note to a
-// syllable. The books point the cadences to the word accents instead — a
-// mediant of one accent waits for the last accented syllable, adding a note of
-// preparation before a dactyl — and the tone table carries no accent shape
-// (PsalmTone holds a flat note list per cadence), so that pointing cannot be
-// derived here. Where the final words are spondees the two agree; before a
-// proparoxytone they do not. Accent-aware pointing is open design work.
+// THE CADENCES ARE POINTED BY ACCENT, as the Liber points them (LU pp.
+// 113–117 and the pointed psalms from p. 128; the rule, p. xxxiv). The tone
+// table carries each formula's pointing (tones.ts): the formula's accent falls
+// on the half-verse's last accent (a two-accent formula's first on the accent
+// before), the preparatory notes on the syllables just before, the rest after,
+// and a dactyl takes the table's hollow note on its extra syllable (before the
+// clivis, where the table anticipates it). The accents are the text's own: the
+// breviary prints the acute on words of three syllables and more, and
+// `wordAccent` supplies the unprinted rule (a word of two on its first, a
+// monosyllable none). Where three unaccented syllables follow an accent the
+// middle one takes a secondary accent, as the Liber prints "génu-i te". A final
+// monosyllable or Hebrew word keeps the ordinary modulation (the table's A);
+// the abrupt form B is not carried. A member with no accent to point to, or
+// too short to hold the formula, falls back to one note a syllable from the
+// end, as do the flex and a solemn mediant.
 //
 // The texts carry the breviary's marks, which are directions, not syllables:
 // † (and DO's ‡, where two numbered verses were joined) is the FLEX, + the sign
 // of the cross at the Benedictus, Magnificat and Nunc dimittis, and an inline
 // "(2)" the number of the verse a joined verse absorbed. All are stripped
 // before syllabification; the flex is sung (tone.flex), the others are not.
-import { syllabifyPhrase } from "./syllabify.js";
+import { syllabifyPhrase, detectVowelAccent, wordAccent } from "./syllabify.js";
 import { getTone, getDifferentia } from "../temper/data/tones.js";
+import type { Pointing } from "../temper/data/tones.js";
 import { midiToGabc } from "../temper/gabc.js";
 import type { PsalmVerse } from "./types.js";
 
@@ -34,33 +42,132 @@ function midiListToLetters(midis: number[], clef: string): string[] {
   return midis.map((m) => midiToGabc(m, clef));
 }
 
+/** A cadence formula as GABC letters, with its pointing when it has one. */
+interface Cadence {
+  letters: string[];
+  /** The formula's notes per syllable, joined: "gh" is a podatus on one syllable. */
+  groups?: string[];
+  accents?: { group: number; dactyl: string | null; anticipated: boolean }[];
+}
+
+function cadence(midis: number[], clef: string, pointing?: Pointing): Cadence {
+  const letters = midiListToLetters(midis, clef);
+  if (!pointing || pointing.accents.length === 0) return { letters };
+  const groups: string[] = [];
+  const starts: number[] = [];
+  let at = 0;
+  for (const n of pointing.syllables) {
+    starts.push(at);
+    groups.push(letters.slice(at, at + n).join(""));
+    at += n;
+  }
+  const accents = pointing.accents.map((a) => ({
+    group: starts.indexOf(a.note),
+    dactyl: a.dactyl == null ? null : midiToGabc(a.dactyl, clef),
+    anticipated: a.anticipated === true,
+  }));
+  // A pointing that does not cover its formula is no pointing.
+  if (at !== letters.length || accents.some((a) => a.group < 0)) return { letters };
+  return { letters, groups, accents };
+}
+
+/**
+ * Which syllables carry an accent, the space tokens dropped. Each word's accent
+ * is its printed acute, else `wordAccent`'s rule; then wherever three or more
+ * unaccented syllables follow an accent, the second of them takes a secondary
+ * accent (LU p. 128: "génu-i te", "splendóri-bus sanctórum").
+ */
+function stresses(syllables: string[]): boolean[] {
+  const out: boolean[] = [];
+  let word: string[] = [];
+  const close = () => {
+    const accent = wordAccent(word.map(detectVowelAccent));
+    word.forEach((_, i) => out.push(i === accent));
+    word = [];
+  };
+  for (const syl of syllables) {
+    if (syl === " ") close();
+    else word.push(syl);
+  }
+  close();
+  for (let i = 0; i < out.length; i++) {
+    if (!out[i]) continue;
+    let run = 0;
+    while (i + run + 1 < out.length && !out[i + run + 1]) run++;
+    if (run >= 3) out[i + 2] = true;
+  }
+  return out;
+}
+
+/**
+ * Point a cadence to the accents of the last `n` syllables. Returns the note
+ * groups for syllables `start` to the end, or null where the text does not fit
+ * the formula's shape (the caller then counts). `floor` is the first syllable
+ * the cadence may take (after an intonation).
+ */
+function pointCadence(
+  stress: boolean[],
+  cad: Cadence,
+  floor: number,
+): { start: number; notes: string[] } | null {
+  const { groups, accents } = cad;
+  if (!groups || !accents) return null;
+  const notes: string[] = new Array(stress.length);
+  let end = stress.length; // exclusive: the syllables still to be laid
+  for (let k = accents.length - 1; k >= 0; k--) {
+    const acc = accents[k]!;
+    const after = groups.slice(acc.group + 1, k === accents.length - 1 ? groups.length : accents[k + 1]!.group);
+    let s = end - 1;
+    while (s >= floor && !stress[s]) s--;
+    if (s < floor) return null;
+    const extra = end - 1 - s - after.length; // 0 spondee, 1 dactyl
+    if (extra === 0) {
+      notes[s] = groups[acc.group]!;
+    } else if (extra === 1 && acc.dactyl != null) {
+      if (acc.anticipated) {
+        notes[s] = acc.dactyl;
+        notes[s + 1] = groups[acc.group]!;
+      } else {
+        notes[s] = groups[acc.group]!;
+        notes[s + 1] = acc.dactyl;
+      }
+    } else {
+      return null;
+    }
+    after.forEach((g, i) => { notes[end - after.length + i] = g; });
+    end = s;
+  }
+  const prep = groups.slice(0, accents[0]!.group);
+  const start = end - prep.length;
+  if (start < floor) return null;
+  prep.forEach((g, i) => { notes[start + i] = g; });
+  return { start, notes: notes.slice(start) };
+}
+
 function buildHalf(
   syllables: string[],
   tenor: string,
-  cadenceNotes: string[],
+  cad: Cadence,
   prefixNotes?: string[],
 ): string {
   if (syllables.length === 0) return "";
 
   const nonSpace = syllables.filter((s) => s !== " ");
-  let noteAssignment: string[];
+  const total = nonSpace.length;
+  const pfxLen = Math.min(prefixNotes?.length ?? 0, total);
+  const noteAssignment: string[] = [];
+  for (let i = 0; i < pfxLen; i++) noteAssignment.push(prefixNotes![i]!);
 
-  if (prefixNotes && prefixNotes.length > 0) {
-    noteAssignment = [];
-    const total = nonSpace.length;
-    const pfxLen = Math.min(prefixNotes.length, total);
-    const cadLen = Math.min(cadenceNotes.length, total - pfxLen);
-    const midLen = total - pfxLen - cadLen;
-    for (let i = 0; i < pfxLen; i++) noteAssignment.push(prefixNotes[i]);
-    for (let i = 0; i < midLen; i++) noteAssignment.push(tenor);
-    for (let i = 0; i < cadLen; i++) noteAssignment.push(cadenceNotes[i]);
+  const pointed = pointCadence(stresses(syllables), cad, pfxLen);
+  if (pointed) {
+    for (let i = pfxLen; i < pointed.start; i++) noteAssignment.push(tenor);
+    noteAssignment.push(...pointed.notes);
   } else {
-    noteAssignment = [];
-    const total = nonSpace.length;
-    const cadLen = Math.min(cadenceNotes.length, total);
-    const midLen = total - cadLen;
+    // One note a syllable from the end.
+    const cadLen = Math.min(cad.letters.length, total - pfxLen);
+    const midLen = total - pfxLen - cadLen;
     for (let i = 0; i < midLen; i++) noteAssignment.push(tenor);
-    for (let i = 0; i < cadLen; i++) noteAssignment.push(cadenceNotes[i]);
+    for (let i = 0; i < cadLen; i++) noteAssignment.push(cad.letters[i]!);
   }
 
   let noteIdx = 0;
@@ -123,25 +230,28 @@ export function intone(text: string | PsalmVerse, opts: IntoneOpts = {}): string
   const tenor = diff.tenor ?? tone.tenor;
   const tenorLetter = midiToGabc(tenor, clef);
   const secondTenorLetter = midiToGabc(tone.secondTenor ?? tenor, clef);
-  const plainMediant = diff.mediant ?? tone.mediant;
-  const mediant = opts.solemn && tone.solemnMediant ? tone.solemnMediant : plainMediant;
-  const mediantLetters = midiListToLetters(mediant, clef);
-  const terminationLetters = midiListToLetters(diff.termination, clef);
+  const solemn = opts.solemn === true && tone.solemnMediant != null;
+  const mediant = solemn
+    ? cadence(tone.solemnMediant!, clef)
+    : diff.mediant
+      ? cadence(diff.mediant, clef, diff.mediantPointing)
+      : cadence(tone.mediant, clef, tone.mediantPointing);
+  const termination = cadence(diff.termination, clef, diff.terminationPointing);
   const intonationLetters = midiListToLetters(diff.intonation ?? tone.intonation, clef);
-  const flexLetters = midiListToLetters(diff.flex ?? tone.flex, clef);
+  const flex = cadence(diff.flex ?? tone.flex, clef);
   const useIntonation = opts.intonation !== false;
 
   // A half-verse, its flex members first. Each member before a flex mark
   // recites and drops on the flex (the tone's flex notes on its last
-  // syllables, counted like every cadence here); the last member carries the
-  // half's own cadence. The intonation opens the first member only.
-  const sing = (half: string, cadence: string[], intoned: boolean, recto = tenorLetter): string => {
+  // syllables, counted); the last member carries the half's own cadence,
+  // pointed. The intonation opens the first member only.
+  const sing = (half: string, close: Cadence, intoned: boolean, recto = tenorLetter): string => {
     const members = half.split(FLEX_MARK).filter((m) => m.trim());
     return members.map((m, i) => {
       const last = i === members.length - 1;
       const sylls = syllabifyPhrase(m.trim());
       const prefix = intoned && i === 0 ? intonationLetters : undefined;
-      return buildHalf(sylls, recto, last ? cadence : flexLetters, prefix);
+      return buildHalf(sylls, recto, last ? close : flex, prefix);
     }).join("(,) ");
   };
 
@@ -150,16 +260,16 @@ export function intone(text: string | PsalmVerse, opts: IntoneOpts = {}): string
   // antiphon framing).
   if (opts.inDirectum) {
     const flat = rawText.replace(" * ", " ").replace(new RegExp(FLEX_MARK.source, "g"), " ");
-    return CLEF + buildHalf(syllabifyPhrase(flat.trim()), tenorLetter, terminationLetters) + "(::)";
+    return CLEF + buildHalf(syllabifyPhrase(flat.trim()), tenorLetter, termination) + "(::)";
   }
 
   const starIdx = rawText.indexOf(" * ");
   if (starIdx === -1) {
-    return CLEF + sing(rawText, terminationLetters, false) + "(::)";
+    return CLEF + sing(rawText, termination, false) + "(::)";
   }
 
-  const h1 = sing(rawText.slice(0, starIdx).trim(), mediantLetters, useIntonation);
-  const h2 = sing(rawText.slice(starIdx + 3).trim(), terminationLetters, false, secondTenorLetter);
+  const h1 = sing(rawText.slice(0, starIdx).trim(), mediant, useIntonation);
+  const h2 = sing(rawText.slice(starIdx + 3).trim(), termination, false, secondTenorLetter);
 
   return `${CLEF}${h1}(:) ${h2}(::)`;
 }
