@@ -646,14 +646,21 @@ tonus.psalmus({ psalm: 109, verse: "1a", mode: 1 });
   {
     incipit: "Dixit Dóminus Dómino meo:",
     modus: "Modus I",
-    gabc: "(c4) Di(f)xit(h) Dó(j)mi(h)nus(h) Dó(h)mi(j)no(h) me(g)o:(h)(:) Se(h)de(h) a(j) dex(h)tris(g) me(h)is:(g)(::)",
+    gabc: "(c4) Di(f)xit(g) Dó(h)mi(h)nus(h) Dó(ixi)mi(h)no(h) me(g)o:(h)(:) Se(h)de(h) a(h) dex(g)tris(f) me(gh)is:(g)(::)",
   },
 ];
 ```
 
-The cadences are pointed by syllable count: each takes as many syllables from
-the end of its half-verse as the tone has notes. The books point them to the
-word accents, and where the last word is a proparoxytone the two differ.
+The cadences are pointed to the word accents, as the Liber points them. The
+cadence's accented note falls on the half-verse's last accent, and the first
+note of a two-accent cadence on the accent before. Preparatory notes take the
+syllables just before. A dactyl takes the tone's extra note, sung before a
+clivis where the tone anticipates it ("Dó(b♭)mi(a)no(a)" above). The accents
+are the text's printed acutes, with a word of two syllables accented on its
+first. Where three unaccented syllables follow an accent, the middle one takes
+a secondary accent ("génu-i te"). A final monosyllable keeps the ordinary
+cadence ("locú-tus sum"). The flex, and a half-verse with no accent to point
+to, take the notes one to a syllable from the end.
 
 ```js
 tonus.psalmus({ psalm: 109, mode: 2, differentia: "2D" });

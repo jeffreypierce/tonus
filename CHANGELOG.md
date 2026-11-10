@@ -2,6 +2,30 @@
 
 All notable changes to tonus. Newest first.
 
+## Unreleased
+
+### Psalmody
+
+- **Breaking (output):** `psalmus` points the mediant and termination by
+  accent, as the Liber does (table of the tones pp. 113–117; the pointed
+  Dixit Dominus from p. 128; the rule, p. xxxiv), not by syllable count. The
+  cadence's accent falls on the half-verse's last accent, and the preparatory
+  notes on the syllables just before. A dactyl takes the tone's hollow note,
+  sung before the clivis where the table anticipates it (I D², the third
+  tone's mediant, IV E). A neume on the accent stays on one syllable, so tone
+  I's endings move even before a spondee. The accents are the breviary's
+  printed acutes plus `wordAccent`'s rule. Three unaccented syllables after
+  an accent take a secondary accent on the middle one ("génu-i te"). A final
+  monosyllable keeps the ordinary modulation ("locú-tus sum", LU p. 165); the
+  abrupt form B is not carried. The intonation and flex are unchanged.
+- **Breaking (data):** tone III's mediant ends on its tenor c after the b-a
+  clivis (`[d, c, b, a, c]`, LU p. 114); the c had been dropped.
+  orreliquum's composer reads `tone.mediant` and sees the longer formula.
+- **Added:** `PsalmTone.mediantPointing`, `Differentia.terminationPointing`
+  and `Differentia.mediantPointing` (4A, 4A*), with the exported types
+  `Pointing` and `CadenceAccent`: each formula's notes per syllable, accents,
+  and dactyl note.
+
 ## 0.18.0 — 2026-11-03
 
 A QA pass over the whole library: the code against received theory, the docs
