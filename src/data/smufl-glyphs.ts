@@ -33,8 +33,15 @@ const data = JSON.parse(
 /** Units per em for the baked outlines (all coordinates are in these units). */
 export const GLYPH_UPM = data.meta.upm;
 
-/** codepoint hex (e.g. "E990") → { path, advance }. */
-export const GLYPHS: Readonly<Record<string, SmuflGlyph>> = data.glyphs;
+/** codepoint hex (e.g. "E990") → { name, path, advance, bbox }. Frozen, glyph
+ *  and bbox alike: the appendix exports it, and a caller's write would
+ *  reshape every chant drawn after it. */
+export const GLYPHS: Readonly<Record<string, SmuflGlyph>> = Object.freeze(
+  Object.fromEntries(Object.entries(data.glyphs).map(([code, g]) => {
+    Object.freeze(g.bbox);
+    return [code, Object.freeze(g)];
+  })),
+);
 
 /** Look up a glyph by codepoint hex; null if absent. */
 export function glyph(codepoint: string): SmuflGlyph | null {

@@ -2,7 +2,15 @@
 
 All notable changes to tonus. Newest first.
 
-## Unreleased
+## 0.19.0 — 2026-11-10
+
+### Notation
+
+- **Added:** `GLYPHS` and `GLYPH_UPM` join the appendix: the baked Bravura
+  outlines, frozen, so a page drawing a staff tonus does not (a grand staff
+  of chords beside the chant) inks it in the same font. The plain treble and
+  bass clefs (`E050` gClef, `E062` fClef) are baked for it; every outline
+  already baked is byte-identical. Type `SmuflGlyph`.
 
 ### Psalmody
 

@@ -88,6 +88,13 @@ export type { CadentiaGenus, CadentiaSpecies } from "./data/cadentiae.js";
 // TEMPORA.
 export { CADENTIA_LABEL } from "./engines/score/cadence.js";
 
+// score — the baked Bravura outlines. GLYPHS is every SMuFL glyph tonus
+// inks (codepoint hex → name, path, advance, bbox, in font units y-up),
+// GLYPH_UPM the units per em they are drawn in. A page that draws a staff
+// tonus does not (a modern grand staff beside the chant) inks it in the same
+// Bravura, from the same outlines, rather than shipping a second copy.
+export { GLYPHS, GLYPH_UPM } from "./data/smufl-glyphs.js";
+
 // census — the field groups and the block index. CENSUS_GROUPS keys are the
 // valid `by:` values AND the `profile` keys; CENSUS_ORDER holds every censused
 // id, so asking whether a chant is in the census stops needing a try/catch.
@@ -104,3 +111,4 @@ export type {
   TonusOpts, Score, ScoreOpts, Knobs, Knob, PondusFields, ModulatioFields,
   CadentiaFields, ExpressioFields, Cadence, Modulation, Imprint, Metrics
 };
+export type { SmuflGlyph } from "./data/smufl-glyphs.js";

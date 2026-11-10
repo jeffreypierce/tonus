@@ -81,6 +81,11 @@ const CODEPOINTS = [
   0xea04, 0xea05, 0xea06, // stem up:   lowest, low, middle
   0xea07, 0xea08, 0xea09, // stem down: middle, high, highest
   0xea20,         // medRenQuilismaCMN — the fused quilisma squiggle
+  // ── the plain modern clefs, for a caller's own staff (the appendix's
+  // GLYPHS): tonus draws no grand staff, but a page that does inks it in
+  // the same Bravura as the chant beside it ──
+  0xe050,         // gClef — the treble clef
+  0xe062,         // fClef — the bass clef
 ];
 
 // ── HEJI intonation channel: Extended Helmholtz–Ellis accidentals ──
