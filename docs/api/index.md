@@ -115,6 +115,22 @@ levels](score.md#one-key-two-levels), and
 [lift](tuning.md#lift--how-mode-bound-a-close-is) for what `CADENTIAE_POPULATION`
 is for.
 
+**Notation**
+
+| Export      | What it holds                                                                                                   |
+| ----------- | --------------------------------------------------------------------------------------------------------------- |
+| `GLYPHS`    | every SMuFL glyph tonus inks, baked from Bravura: codepoint hex → `{ name, path, advance, bbox }`, font units, y-up |
+| `GLYPH_UPM` | the units per em the outlines are drawn in (1000)                                                               |
+
+tonus draws chant, and its modern species, on one transposing clef. A page
+that draws a staff tonus does not, a grand staff of chords beside the chant,
+inks it from the same outlines: the plain treble and bass clefs (`E050`,
+`E062`), the noteheads (`E0A3`, `E0A4`) and the accidentals (`E260`–`E262`)
+are baked for it. Place one as the renderer does, at the glyph's origin,
+scaled by the staff space over a quarter of `GLYPH_UPM` and flipped:
+`translate(x y) scale(s, -s)`. Spell its pitch with
+[`temperamentum().nota`](tuning.md), never a table of your own.
+
 **Census**
 
 | Export          | What it holds                                                                                          |

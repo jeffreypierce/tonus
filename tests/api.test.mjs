@@ -359,6 +359,22 @@ describe("the appendix (the export law)", () => {
     assert.ok(!CENSUS_ORDER.includes("gregobase:none-such"));
   });
 
+  test("GLYPHS: the baked Bravura, frozen, with the grand staff's glyphs", async () => {
+    const { GLYPHS, GLYPH_UPM } = await import("../dist/index.js");
+    assert.equal(GLYPH_UPM, 1000);
+    // a modern grand staff beside the chant: both clefs, both heads, the
+    // three accidentals, each a path with an advance and ink bounds
+    for (const code of ["E050", "E062", "E0A3", "E0A4", "E260", "E261", "E262"]) {
+      const g = GLYPHS[code];
+      assert.ok(g, `${code} is baked`);
+      assert.match(g.path, /^M/);
+      assert.ok(g.advance > 0 && g.bbox.length === 4 && g.bbox[2] > g.bbox[0], `${code} has ink`);
+    }
+    // frozen, the table, each glyph and its bounds: a caller's write would
+    // reshape every chant drawn after it
+    assert.ok(Object.isFrozen(GLYPHS) && Object.isFrozen(GLYPHS.E050) && Object.isFrozen(GLYPHS.E050.bbox));
+  });
+
   test("no functions ride the appendix", async () => {
     const m = await import("../dist/index.js");
     const fns = Object.entries(m)
