@@ -18,6 +18,7 @@ from 1583 and the Julian computus before it.
   - [Rank — `ritus` and `grade`](#rank--ritus-and-grade)
   - [Seasons — the temporale](#seasons--the-temporale)
   - [The year's anchors — `pascha`](#the-years-anchors--pascha)
+  - [The date the books give — `datum`](#the-date-the-books-give--datum)
   - [Theory \& Context](#theory--context)
     - [The calendar's era](#the-calendars-era)
 
@@ -127,7 +128,8 @@ earlier "March 25" is a Julian March 25. So in 1350 the Annunciation falls
 on Gregorian April 2, Maundy Thursday that year, and Christmas 1350 on
 Gregorian January 2, 1351. Easter makes the same split, so the fixed and
 movable cycles stay in one frame. The ten skipped days of October 1582 keep
-no fixed feast.
+no fixed feast. [`datum`](#the-date-the-books-give--datum) converts between a
+day and the date the books give it.
 
 ```js
 tonus.festum({ date: new Date("1350-04-02") });
@@ -330,6 +332,55 @@ interface Pascha {
   baptism: Date;
 }
 ```
+
+## The date the books give — `datum`
+
+`datum(input)` returns `Datum | null`: one day, both as the `Date` tonus
+computes with and as the label the books give it. It reads either way. A
+`Date` (taken as its UTC day) returns its label. A label
+`{ year, month, day }`, month 1 to 12, returns its `Date`. The label is by
+the calendar in force: Julian through Thursday 4 October 1582, Gregorian
+from Friday 15 October 1582.
+
+```js
+tonus.datum(new Date("1026-12-31"));
+tonus.datum({ year: 1026, month: 12, day: 25 });
+```
+
+```js
+{ date: 1026-12-31, year: 1026, month: 12, day: 25, calendar: "julian" }
+```
+
+Both calls return the same record. Christmas 1026 is Gregorian December 31,
+Christmas 1350 is Gregorian January 2, 1351, and from the reform the label
+and the `Date` agree.
+
+```ts
+interface Datum {
+  date: Date; // proleptic-Gregorian UTC midnight
+  year: number; // the label's year, by the calendar in force
+  month: number; // 1–12
+  day: number;
+  calendar: "julian" | "gregorian";
+}
+
+type DatumInput = Date | { year: number; month: number; day: number } | Datum;
+```
+
+A label for one of the ten days the reform skipped (5 to 14 October 1582)
+names no day, and returns `null`. A `Datum` passes back in and is read as
+its label. Its `date` and `calendar`, when given, must agree with that
+label.
+
+Leap years go by the calendar in force. 29 February 1500 is a Julian day
+(Gregorian March 10); 29 February 1700 is not a day. The year bound is on the
+label, so Julian 1 January AD 1 (Gregorian 0000-12-30) is accepted from
+either side.
+
+Malformed input throws. A `TypeError` for a wrong type, a missing field or an
+unknown key. A `RangeError` for an invalid `Date`, a field that is not a
+finite whole number, a year before AD 1, a month outside 1 to 12, a day the
+month does not have, or a `date` or `calendar` that disagrees with the label.
 
 ## Theory & Context
 

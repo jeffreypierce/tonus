@@ -319,3 +319,22 @@ export interface Pascha {
   epiphany: Date;
   baptism: Date;
 }
+
+// One day in the civil frame, as tonus.datum returns it: the Date tonus
+// computes with, and the label the books give that day (Julian through
+// 4 October 1582, Gregorian from 15 October). The same record answers both
+// directions.
+export interface Datum {
+  date: Date; // proleptic-Gregorian UTC midnight
+  year: number; // the label's year, by the calendar in force
+  month: number; // 1–12
+  day: number;
+  calendar: "julian" | "gregorian";
+}
+
+// What tonus.datum takes: a Date (read as its UTC day), a label, or a Datum
+// passed back in.
+export type DatumInput =
+  | Date
+  | { year: number; month: number; day: number }
+  | Datum;

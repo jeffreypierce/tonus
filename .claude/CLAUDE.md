@@ -86,7 +86,7 @@ is English. Option keys are addresses (may be Latin); their values are codes.
   unless a path is given).
 - No `serve`/`site`/`diagrams` script: the site left. Run it from
   orreliquum (`npm run serve` there), which vendors this library first.
-- Green tests **and** clean `tsc` at every commit. (Current floor: 999 tests.)
+- Green tests **and** clean `tsc` at every commit. (Current floor: 1022 tests.)
 
 ## Fonts (license discipline)
 

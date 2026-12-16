@@ -2,6 +2,18 @@
 
 All notable changes to tonus. Newest first.
 
+## 0.19.1 — 2026-12-16
+
+### Calendar
+
+- **Added:** `tonus.datum`, the civil date both ways. A `Date` returns the
+  label the books give that day, and a label `{ year, month, day }` returns
+  its `Date`: `{ date, year, month, day, calendar }` either way. The label is
+  Julian through 4 October 1582 and Gregorian from 15 October, so
+  `datum(new Date("1026-12-31"))` is Julian 25 December 1026. A label for one
+  of the ten skipped days returns `null`; a `Datum` passes back in. Types
+  `Datum` and `DatumInput`. Nothing `festum` or `pascha` returns changes.
+
 ## 0.19.0 — 2026-11-10
 
 ### Notation

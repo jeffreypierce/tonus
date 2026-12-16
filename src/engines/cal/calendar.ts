@@ -35,13 +35,19 @@ import {
   fixedAnchors,
   easterSunday,
   resolveEntryId,
+  civilDate,
+  civilLabel,
+  monthLength,
   DEFAULT_EPOCH,
+  type CivilLabel,
   type RuleAnchors,
 } from "./date.js";
 import {
   type Feast,
   type FeastQuery,
   type Pascha,
+  type Datum,
+  type DatumInput,
   type Season,
   type Grade,
   TEMPORA,
@@ -121,6 +127,105 @@ export function getPascha(year: number): Pascha {
     christmas: d(a.christmas),
     epiphany: d(a.epiphany),
     baptism: d(a.baptism),
+  };
+}
+
+// A label is { year, month, day }. A Datum passes back in as well, so its own
+// `date` and `calendar` are known keys; when present they are checked against
+// the label, not trusted over it.
+const DATUM_KEYS = new Set(["year", "month", "day", "date", "calendar"]);
+
+function labelField(label: Record<string, unknown>, key: string): number {
+  const v = label[key];
+  if (v === undefined) {
+    throw new TypeError(`datum: the label is missing ${key} — e.g. datum({ year: 1026, month: 12, day: 25 })`);
+  }
+  if (typeof v !== "number") {
+    throw new TypeError(
+      `datum: ${key} must be a number, got ${typeof v} ${JSON.stringify(v)}`,
+    );
+  }
+  if (!Number.isFinite(v)) {
+    throw new RangeError(`datum: ${key} must be finite, got ${v}`);
+  }
+  if (!Number.isInteger(v)) {
+    throw new RangeError(`datum: ${key} must be a whole number, got ${v}`);
+  }
+  return v;
+}
+
+/**
+ * A day in the civil frame (`tonus.datum`), from either side: a Date gives
+ * its label by the calendar in force, a label gives its Date. The label is
+ * Julian through 4 October 1582 and Gregorian from 15 October (civilDate and
+ * civilLabel in ./date.ts). A label for one of the ten days the reform
+ * skipped names no day, and returns null. A Datum passed back in is read as
+ * its label.
+ *
+ * The year bound is on the label: Julian 1 January AD 1 is a Date in
+ * Gregorian 1 BC (0000-12-30), and is accepted from either side.
+ */
+export function getCivilDate(input: DatumInput): Datum | null {
+  let label: CivilLabel;
+  if (input instanceof Date) {
+    if (Number.isNaN(input.getTime())) {
+      throw new RangeError("datum: the Date is invalid");
+    }
+    label = civilLabel(input);
+    if (label.year < 1) {
+      throw new RangeError(
+        `datum: ${isoDate(startOfDay(input))} falls before AD 1`,
+      );
+    }
+  } else {
+    if (input === null || typeof input !== "object") {
+      throw new TypeError(
+        `datum: give a Date or a label { year, month, day }, got ${input === null ? "null" : typeof input}`,
+      );
+    }
+    const unknown = Object.keys(input).filter((k) => !DATUM_KEYS.has(k));
+    if (unknown.length > 0) {
+      throw new TypeError(
+        `datum: unknown label key(s) ${unknown.map((k) => `"${k}"`).join(", ")} (expected year, month, day)`,
+      );
+    }
+    const fields = input as Record<string, unknown>;
+    const year = labelField(fields, "year");
+    const month = labelField(fields, "month");
+    const day = labelField(fields, "day");
+    if (year < 1) {
+      throw new RangeError(`datum requires a year from AD 1, got ${year}`);
+    }
+    if (month < 1 || month > 12) {
+      throw new RangeError(`datum: month runs 1 to 12, got ${month}`);
+    }
+    const days = monthLength(year, month - 1);
+    if (day < 1 || day > days) {
+      throw new RangeError(
+        `datum: ${year}-${String(month).padStart(2, "0")} has ${days} days, got day ${day}`,
+      );
+    }
+    const date = civilDate(year, month - 1, day);
+    if (!date) return null;
+    label = civilLabel(date);
+    const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    if (fields.calendar != null && fields.calendar !== label.calendar) {
+      throw new RangeError(
+        `datum: ${iso} is read by the ${label.calendar} calendar, the one in force, not ${JSON.stringify(fields.calendar)}`,
+      );
+    }
+    if (fields.date != null) {
+      if (!(fields.date instanceof Date) || fields.date.getTime() !== date.getTime()) {
+        throw new RangeError(`datum: the date given does not agree with the label ${iso}`);
+      }
+    }
+  }
+  return {
+    date: civilDate(label.year, label.monthIndex, label.day)!,
+    year: label.year,
+    month: label.monthIndex + 1,
+    day: label.day,
+    calendar: label.calendar,
   };
 }
 

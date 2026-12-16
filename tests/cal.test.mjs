@@ -2,6 +2,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { getFeast, getPascha } from "../dist/engines/cal/calendar.js";
 import { pascha } from "../dist/engines/cal/date.js";
+import tonus from "../dist/index.js";
 import {
   GRADE_ORDER,
   RITUS_TO_GRADE,
@@ -568,5 +569,116 @@ describe("query guards", () => {
     const p2 = getPascha(2024); // Jan 7, 2024 is itself a Sunday
     assert.equal(p2.baptism.toISOString().slice(0, 10), "2024-01-07");
     assert.ok(getFeast({ date: p2.baptism }).some((f) => f.id === "Epi1-0"));
+  });
+});
+
+describe("datum", () => {
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const day = (s) => new Date(s);
+  // [proleptic-Gregorian day, label year, month, day, calendar]
+  const PAIRS = [
+    ["1026-12-31", 1026, 12, 25, "julian"],
+    ["0991-12-30", 991, 12, 25, "julian"],
+    ["1350-04-02", 1350, 3, 25, "julian"],
+    ["1351-01-02", 1350, 12, 25, "julian"],
+    ["1582-10-14", 1582, 10, 4, "julian"],
+    ["1582-10-15", 1582, 10, 15, "gregorian"],
+    ["2026-12-25", 2026, 12, 25, "gregorian"],
+  ];
+
+  for (const [d, year, month, dd, calendar] of PAIRS) {
+    test(`${d} is ${calendar} ${dd}/${month}/${year}, and that label is ${d}`, () => {
+      const fromDate = tonus.datum(day(d));
+      assert.deepEqual(
+        { year: fromDate.year, month: fromDate.month, day: fromDate.day, calendar: fromDate.calendar },
+        { year, month, day: dd, calendar },
+      );
+      assert.equal(iso(fromDate.date), d);
+      const fromLabel = tonus.datum({ year, month, day: dd });
+      assert.deepEqual(fromLabel, fromDate);
+    });
+  }
+
+  test("a Date is read as its UTC day", () => {
+    const r = tonus.datum(new Date("1026-12-31T18:30:00Z"));
+    assert.equal(iso(r.date), "1026-12-31");
+    assert.equal(r.date.getUTCHours(), 0);
+    assert.equal(r.day, 25);
+  });
+
+  test("the ten days the reform skipped name no day", () => {
+    for (let d = 5; d <= 14; d++) {
+      assert.equal(tonus.datum({ year: 1582, month: 10, day: d }), null, `10/${d}`);
+    }
+  });
+
+  test("leap years go by the calendar in force", () => {
+    const feb29 = tonus.datum({ year: 1500, month: 2, day: 29 });
+    assert.equal(feb29.calendar, "julian");
+    assert.equal(iso(feb29.date), "1500-03-10");
+    assert.throws(() => tonus.datum({ year: 1700, month: 2, day: 29 }), RangeError);
+    assert.equal(iso(tonus.datum({ year: 1600, month: 2, day: 29 }).date), "1600-02-29");
+  });
+
+  test("the year bound is on the label: Julian 1 January AD 1 is Gregorian 0000-12-30", () => {
+    const first = tonus.datum({ year: 1, month: 1, day: 1 });
+    assert.equal(iso(first.date), "0000-12-30");
+    assert.deepEqual(tonus.datum(first.date), first);
+    assert.throws(() => tonus.datum(new Date("0000-12-29")), RangeError);
+  });
+
+  test("a Datum passes back in, its date and calendar checked against the label", () => {
+    const r = tonus.datum(day("1026-12-31"));
+    assert.deepEqual(tonus.datum(r), r);
+    assert.throws(() => tonus.datum({ ...r, calendar: "gregorian" }), RangeError);
+    assert.throws(() => tonus.datum({ ...r, date: day("1026-12-25") }), RangeError);
+    assert.throws(() => tonus.datum({ year: 2026, month: 12, day: 25, calendar: "julian" }), RangeError);
+  });
+
+  test("malformed input throws: TypeError for a wrong type, RangeError for a bad value", () => {
+    assert.throws(() => tonus.datum("1026-12-25"), TypeError);
+    assert.throws(() => tonus.datum(null), TypeError);
+    assert.throws(() => tonus.datum(), TypeError);
+    assert.throws(() => tonus.datum({ year: "1026", month: 12, day: 25 }), TypeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 12 }), /missing day/);
+    assert.throws(() => tonus.datum({ year: 1026, month: 12, day: 25, dia: 1 }), /unknown label key/);
+    assert.throws(() => tonus.datum(new Date("not a day")), RangeError);
+    assert.throws(() => tonus.datum({ year: Infinity, month: 1, day: 1 }), RangeError);
+    assert.throws(() => tonus.datum({ year: NaN, month: 1, day: 1 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 0, month: 1, day: 1 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 13, day: 1 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 0, day: 1 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 4, day: 31 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 4, day: 0 }), RangeError);
+    assert.throws(() => tonus.datum({ year: 1026, month: 4, day: 1.5 }), RangeError);
+  });
+
+  test("round trip: every day 754–1324 and every day of 1582–1583 comes back as itself", () => {
+    const spans = [
+      [Date.UTC(754, 0, 1), Date.UTC(1324, 11, 31)],
+      [Date.UTC(1582, 0, 1), Date.UTC(1583, 11, 31)],
+    ];
+    let n = 0;
+    for (const [start, end] of spans) {
+      for (let t = start; t <= end; t += 86400000) {
+        const d = new Date(t);
+        const r = tonus.datum(d);
+        if (tonus.datum(r).date.getTime() !== t) assert.fail(`datum(datum(${iso(d)}))`);
+        const back = tonus.datum({ year: r.year, month: r.month, day: r.day });
+        if (back.date.getTime() !== t) assert.fail(`label of ${iso(d)}`);
+        n++;
+      }
+    }
+    assert.equal(n, 208554 + 730); // 571 years × 365 + 139 leap days; 1582–1583
+  });
+
+  test("Christmas by datum is Christmas by festum, either side of the reform", () => {
+    for (const year of [754, 991, 1026, 1100, 1300, 1350, 1500, 1581, 1582, 1583, 1600, 1700, 1900, 2026]) {
+      const { date } = tonus.datum({ year, month: 12, day: 25 });
+      assert.ok(
+        tonus.festum({ date }).some((f) => f.id === "12-25"),
+        `${year}: ${iso(date)}`,
+      );
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { getFeast, getPascha } from "./engines/cal/calendar.js";
+import { getFeast, getPascha, getCivilDate } from "./engines/cal/calendar.js";
 import { getChants, getCorpus } from "./engines/chant/chant.js";
 import { getPropers } from "./engines/chant/propers.js";
 import { getOrdinary } from "./engines/chant/ordinary.js";
@@ -9,7 +9,7 @@ import { buildScore } from "./engines/score/api.js";
 import { inscriptio } from "./engines/score/inscriptio.js";
 import { getCensus } from "./engines/census/census.js";
 
-import type { FeastQuery, Feast, Pascha, Season, Grade } from "./engines/cal/types.js";
+import type { FeastQuery, Feast, Pascha, Datum, DatumInput, Season, Grade } from "./engines/cal/types.js";
 import type {
   CantusQuery, Chant, OrdinaryChant, PropriumQuery, OrdinariumQuery,
   OfficiumQuery, PsalmusQuery, Corpus, CorpusLedger, CorpusQuery
@@ -34,6 +34,7 @@ import type {
 const tonus = {
   festum: getFeast,
   pascha: getPascha,
+  datum: getCivilDate,
   cantus: getChants,
   corpus: getCorpus,
   proprium: getPropers,
@@ -51,7 +52,7 @@ export default tonus;
 // ── The appendix ──
 // The export law: verbs live on the namespace; return values are plain data;
 // the appendix exports canonical constant tables — nothing with a (). A
-// function that earns public life earns a thirteenth Latin noun instead.
+// function that earns public life earns a fourteenth Latin noun instead.
 // A constant is admitted when a caller would otherwise TYPE IT OUT — a mode
 // list, an hour list, the valid `by:` values. Those transcriptions drift, and a
 // caller's drifted copy fails as wrong answers rather than as an error. Naming
@@ -103,7 +104,7 @@ export { GLYPHS, GLYPH_UPM } from "./data/smufl-glyphs.js";
 export { CENSUS_GROUPS, CENSUS_ORDER, CENSUS_DICTIONARIES } from "./data/census.js";
 
 export type {
-  Feast, FeastQuery, Pascha, Season, Grade, Chant, CantusQuery,
+  Feast, FeastQuery, Pascha, Datum, DatumInput, Season, Grade, Chant, CantusQuery,
   OrdinaryChant, PropriumQuery, OrdinariumQuery, OfficiumQuery, PsalmusQuery,
   Corpus, CorpusLedger, CorpusQuery, Temperamentum, TemperamentumInput,
   TemperamentumOpts, Tuning, Pitch, PitchInput, Step, Neume, NeumeShape,
