@@ -1,7 +1,7 @@
 # tonus API
 
 The technical center of tonus: the full public API, the conventions every method
-obeys, and the error contract. The API is **twelve methods on the `tonus`
+obeys, and the error contract. The API is **thirteen methods on the `tonus`
 namespace**, no sub-namespaces.
 
 **[Interactive demo](https://orreliquum.com/)**
@@ -22,6 +22,7 @@ import tonus from "tonus";
 | -------------------------------- | ----------------------- | ------------------------------------------------------- |
 | `tonus.festum(query?)`           | [calendar](calendar.md) | `Feast[]` — liturgical calendar lookup                  |
 | `tonus.pascha(year)`             | [calendar](calendar.md) | `Pascha` — the anchors of a civil year                  |
+| `tonus.datum(input)`             | [calendar](calendar.md) | `Datum \| null` — a day and the date the books give it  |
 | `tonus.cantus(query)`            | [chant](chant.md)       | `Chant[]` — cross-corpus chant retrieval / GABC parsing |
 | `tonus.corpus(code?)`            | [chant](chant.md)       | `Corpus` — a book's ledger; no arg → the whole shelf    |
 | `tonus.proprium(query)`          | [chant](chant.md)       | `Chant[]` — Mass propers                                |
@@ -41,9 +42,11 @@ return `[]`, never `null`. Calendar results sort by day, then by precedence;
 `cantus` results sort by incipit; the day verbs (`proprium`, `ordinarium`,
 `officium`) keep the order the liturgy sings, and any of them takes `sort`.
 
-**Lookups** (`pascha` and `corpus`) take the query form but return one record,
-not an array. `pascha(year)` returns the year's `Pascha`. `corpus(code)` returns
-one book's `Corpus`, and `corpus()` the whole shelf's `CorpusLedger`.
+**Lookups** (`pascha`, `datum` and `corpus`) take the query form but return one
+record, not an array. `pascha(year)` returns the year's `Pascha`. `datum(input)`
+returns one day's `Datum`; a label the Gregorian reform skipped names no day and
+returns `null`. `corpus(code)` returns one book's `Corpus`, and `corpus()` the
+whole shelf's `CorpusLedger`.
 
 **Builder functions** (`temperamentum`,
 `notatio`, and `inscriptio`) construct and return context objects, and throw
@@ -144,7 +147,7 @@ blocks](census.md#pooling-blocks--the-distance-rule).
 
 ## The entries
 
-The twelve methods and every table above are on the root, and stay there. Four
+The thirteen methods and every table above are on the root, and stay there. Four
 subpath entries hold what the root index was carrying without being asked to:
 the **anatomy** of a return value, and the types whose values a caller had to
 spell by hand against a query or an option bag.
@@ -201,6 +204,7 @@ the list resolve their pitches through the ones before.
 - [Rank — `ritus` and `grade`](calendar.md#rank--ritus-and-grade)
 - [Seasons — the temporale](calendar.md#seasons--the-temporale)
 - [The year's anchors — `pascha`](calendar.md#the-years-anchors--pascha)
+- [The date the books give — `datum`](calendar.md#the-date-the-books-give--datum)
 - [Theory & Context](calendar.md#theory--context) · [Sources](calendar.md#sources)
 
 **[Chant](chant.md)** — the Solesmes books in GABC.
@@ -305,6 +309,10 @@ an ensemble) it is seeded, so the same seed yields byte-identical output.
   or ending at `2/1` (Scala convention). A non-positive frequency throws
   `RangeError`, and so does a differentia the tone does not have.
 - `pascha` throws `RangeError` on a non-finite year.
+- `datum` throws `TypeError` on input that is neither a `Date` nor a label, and
+  `RangeError` on a label that names no possible day (a day the month does not
+  have, a year before AD 1). A label for one of the ten days skipped in October
+  1582 is well formed and returns `null`.
 - `corpus` throws on an unknown book code or query key.
 - `census` throws on an id with no block (the census covers every shipped
   chant but the _Toni Communes_) and on an unknown query key or field group.

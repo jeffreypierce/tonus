@@ -97,6 +97,53 @@ function civilAnchor(year: number, monthIndex: number, day: number): Date {
   return civilDate(year, monthIndex, day)!;
 }
 
+export type CivilCalendar = "julian" | "gregorian";
+
+export interface CivilLabel {
+  year: number;
+  monthIndex: number; // zero-based, as civilDate takes it
+  day: number;
+  calendar: CivilCalendar;
+}
+
+// The inverse of civilDate: a day to the label the books give it. Every day
+// has exactly one label, so this never fails. Days before Friday 15 October
+// 1582 read through the Julian day number (JDN → Julian calendar, the
+// Fliegel–Van Flandern inverse of julianToJdn below); from it, the Date's own
+// Gregorian fields are the label. civilDate(civilLabel(d)) is d.
+const FIRST_GREGORIAN = utc(REFORM_YEAR, REFORM_MONTH, FIRST_GREGORIAN_DAY);
+const UNIX_EPOCH_JDN = 2440588; // JDN of 1970-01-01
+const DAY_MS = 86400000;
+
+export function civilLabel(date: Date): CivilLabel {
+  const d = startOfDay(date);
+  if (d.getTime() >= FIRST_GREGORIAN.getTime()) {
+    return {
+      year: d.getUTCFullYear(),
+      monthIndex: d.getUTCMonth(),
+      day: d.getUTCDate(),
+      calendar: "gregorian",
+    };
+  }
+  const jdn = Math.round(d.getTime() / DAY_MS) + UNIX_EPOCH_JDN;
+  const c = jdn + 32082;
+  const dd = Math.floor((4 * c + 3) / 1461);
+  const e = c - Math.floor((1461 * dd) / 4);
+  const m = Math.floor((5 * e + 2) / 153);
+  return {
+    year: dd - 4800 + Math.floor(m / 10),
+    monthIndex: m + 2 - 12 * Math.floor(m / 10),
+    day: e - Math.floor((153 * m + 2) / 5) + 1,
+    calendar: "julian",
+  };
+}
+
+/** The days of a month by the calendar in force for that year. */
+export function monthLength(year: number, monthIndex: number): number {
+  if (monthIndex === 1) return isBissextile(year) ? 29 : 28;
+  return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][monthIndex];
+}
+
 /** Leap year by the calendar in force for that February. */
 export function isBissextile(year: number): boolean {
   if (year <= REFORM_YEAR) return year % 4 === 0;

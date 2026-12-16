@@ -40,12 +40,13 @@ query filter, `t` as an option.
 
 ## The API
 
-Twelve methods, each named for what it returns.
+Thirteen methods, each named for what it returns.
 
 | Method                        | Returns                                                           |
 | ----------------------------- | ----------------------------------------------------------------- |
 | `festum({ date })`            | the feasts of a day, with rank, grade, and season                 |
 | `pascha(year)`                | Easter and the movable feasts reckoned from it                    |
+| `datum(date)`                 | a day and the date the books give it, Julian before 1582          |
 | `cantus({ … })`               | chants by id, incipit, mode, office, or source                    |
 | `proprium({ feast, office })` | the Mass propers for a feast                                      |
 | `ordinarium({ … })`           | the Kyriale — the Mass ordinary settings                          |

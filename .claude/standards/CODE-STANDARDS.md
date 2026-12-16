@@ -154,8 +154,9 @@ plausible-looking answer hides the bug.
 
 Sanctioned exceptions, each documented in `docs/api/index.md`: `festum()` and
 `festum({})` answer for the epoch date; `corpus()` and `corpus({})` return the
-whole shelf's ledger. `pascha` and `corpus` are lookups that return one record,
-not an array. `census` answers for exactly one chant, so an id with no block
+whole shelf's ledger. `pascha`, `datum` and `corpus` are lookups that return one
+record, not an array; `datum` returns `null` for a well-formed label that names
+no day (the ten days the Gregorian reform skipped). `census` answers for exactly one chant, so an id with no block
 throws.
 
 **Builder functions** return context objects, throw on invalid input:
