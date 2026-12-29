@@ -64,6 +64,11 @@ Every entry carries an anchor named by its key, so a link reaches it as
 - `gajard-rhythm` — <a id="gajard-rhythm"></a>**Gajard, Joseph (trans. Aldhelm Dean). _The Rhythm of
   Plainsong According to the Solesmes School_. New York: J. Fischer & Bro.,
   1945.** The arsis/thesis synthesis.
+- `gajard-method` — <a id="gajard-method"></a>**Gajard, Joseph (trans. R. Cecile Gabain). _The Solesmes
+  Method: Its Fundamental Principles and Practical Rules of Interpretation_.
+  Collegeville, MN: The Liturgical Press, 1960.** The Solesmes rhythmic style
+  in performance: the Liber's rules of interpretation at length. The
+  performance model and the analysis that reads it.
 - `mocquereau-nombre` — <a id="mocquereau-nombre"></a>**Mocquereau, André. _Le nombre musical grégorien_,
   1908–1927.** The Solesmes school's foundation.
 - `cardine-semiology` — <a id="cardine-semiology"></a>**Cardine, Eugène. _Gregorian Semiology_. Trans.
@@ -131,6 +136,15 @@ Every entry carries an anchor named by its key, so a link reaches it as
   Dictionary of Music and Musicians_ (Grove, 1st ed.).**
   <https://en.wikisource.org/wiki/A_Dictionary_of_Music_and_Musicians/Modes,_The_Ecclesiastical>.
   The church modes, their dominants and modulations in rank order.
+- `guido-micrologus` — <a id="guido-micrologus"></a>**Guido of Arezzo. _Micrologus_ (c. 1026). Ed. Joseph Smits
+  van Waesberghe. Corpus scriptorum de musica 4. [Rome]: American Institute of
+  Musicology, 1955.** Chapter 14, "Item de tropis et vi musicae": the character
+  he gives four of the modes.
+- `iohannes-musica` — <a id="iohannes-musica"></a>**Johannes Affligemensis (John of Affligem, "Cotto").
+  _De musica cum tonario_ (c. 1100). Ed. Joseph Smits van Waesberghe. Corpus
+  scriptorum de musica 1. Rome: American Institute of Musicology, 1950.**
+  Chapter 16, "Quod diversi diversis delectantur modis" (p. 109): the
+  character he gives each of the eight.
 - `liber-usualis` — <a id="liber-usualis"></a>**_The Liber Usualis, with Introduction and Rubrics in
   English_. Ed. the Benedictines of Solesmes. Tournai: Desclée, 1961.** The
   introduction's "Rules for Interpretation" and rubrics: the notation and
