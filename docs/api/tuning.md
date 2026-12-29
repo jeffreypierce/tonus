@@ -412,6 +412,11 @@ Each mode also carries its traditional **ethos** (the character medieval theory
 ascribed to it) as both a Latin epithet (`gravis`, `tristis`, …) and an English
 gloss. The full set and its source are at the data, in
 [`temper/data/modes.ts`](https://github.com/jeffreypierce/tonus/blob/main/src/engines/temper/data/modes.ts).
+Beside it sit two medieval witnesses in their own words, unreconciled: `guido`, the phrase the
+_Micrologus_ (c. 14) gives modes III, VI, VII and VIII (`null` on the other
+four, which Guido leaves unsaid), and `iohannes`, the phrase John of Affligem's
+_De musica_ (c. 16) gives each of the eight. Mode III reads `mysticus`,
+`fracti saltus` and `severa et quasi indignans persultatio`.
 
 The `modulations` fields are the mode's tonal centres and valid openings,
 transcribed from Rockstro's Grove table [`rockstro-grove`](https://github.com/jeffreypierce/tonus/blob/main/BIBLIOGRAPHY.md):
@@ -449,6 +454,8 @@ t.modus(1);
 interface ModeProfile {
   mood: string; // English gloss of the ethos, e.g. "serious"
   ethos: string; // traditional Latin epithet, e.g. "gravis"
+  guido: string | null; // Guido's phrase, Micrologus c. 14; null where he names none
+  iohannes: string; // John of Affligem's phrase, De musica c. 16
   phrasing: "recitative" | "lyrical" | "hymnic" | "solemn";
   melodic: "rising" | "falling" | "arch" | "neutral";
   tendency: "melismatic" | "neumatic" | "syllabic" | "neutral";

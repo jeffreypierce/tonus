@@ -121,6 +121,15 @@ describe("inscriptio — square-note SVG (single-system)", () => {
     // The quilisma path differs from a punctum, so the two SVGs' glyph sets differ.
     assert.notEqual(plain, quil, "quilisma changes the rendered glyph");
   });
+
+  test("a quilisma pes by step takes no stem; by a leap, a stem joins the heads", () => {
+    const stems = (gabc) =>
+      (inscriptio(buildScore(makeChant(gabc))).svg.match(/class="stem"/g) || []).length;
+    const base = stems("(c4) a(g) (::)");
+    assert.equal(stems("(c4) a(fwg) (::)") - base, 0, "fwg: the heads touch, no stem");
+    assert.equal(stems("(c4) a(ewg) (::)") - base, 1, "ewg: a third, one stem");
+    assert.equal(stems("(c4) a(dwg) (::)") - base, 1, "dwg: a fourth, one stem");
+  });
 });
 
 describe("inscriptio — the geometry contract", () => {

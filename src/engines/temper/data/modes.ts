@@ -9,6 +9,17 @@
 export interface ModeProfile {
   mood: string;    // English gloss of the ethos
   ethos: string;   // traditional Latin epithet: gravis, tristis, mysticus, …
+  // The character each author gives the mode, his own phrase in the
+  // nominative (the print inflects it into its sentence and threads the
+  // mode's ordinal through it). `guido`: Micrologus c. 14 [biblio:
+  // guido-micrologus]; he names III, VI, VII and VIII only and leaves the
+  // rest unsaid, so the others are null. `iohannes`: John of Affligem, De
+  // musica c. 16, p. 109 [biblio: iohannes-musica], all eight. The three
+  // readings are not reconciled: where they differ, they differ.
+  // ../../../../tests/modes-ethos.test.mjs holds the twelve against the
+  // printed forms.
+  guido: string | null;
+  iohannes: string;
   phrasing: "recitative" | "lyrical" | "hymnic" | "solemn";
   melodic: "rising" | "falling" | "arch" | "neutral";
   tendency: "melismatic" | "neumatic" | "syllabic" | "neutral";
@@ -118,7 +129,7 @@ export const MODES = new Map<number, ModeData>([
       recitingNotes: [{ pc: 9, rank: "principal", label: "psalmodic tenor" }],
       scalePcs: [2, 4, 5, 7, 9, 11, 0],
       hexachords: ["naturale"],
-      profile: { mood: "serious", ethos: "gravis", phrasing: "lyrical", melodic: "falling", tendency: "melismatic" },
+      profile: { mood: "serious", ethos: "gravis", guido: null, iohannes: "morosa et curialis vagatio", phrasing: "lyrical", melodic: "falling", tendency: "melismatic" },
       modulations: { regular: [2, 9, 5, 7], conceded: [0, 4], initials: [0, 2, 5, 7, 9], rareInitials: [] },
       ambitus: { lowest: 2, highest: 14, span: 12 },
       species: { fifth: [2, 9], fourth: [9, 2] },
@@ -141,7 +152,7 @@ export const MODES = new Map<number, ModeData>([
       ],
       scalePcs: [2, 4, 5, 7, 9, 11, 0],
       hexachords: ["naturale"],
-      profile: { mood: "sad", ethos: "tristis", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
+      profile: { mood: "sad", ethos: "tristis", guido: null, iohannes: "rauca gravitas", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
       modulations: { regular: [2, 5, 4, -3, 9], conceded: [0, 7], initials: [-3, 0, 2, 4, 5], rareInitials: [4] },
       ambitus: { lowest: -3, highest: 9, span: 12 },
       species: { fifth: [2, 9], fourth: [9, 2] },
@@ -165,7 +176,7 @@ export const MODES = new Map<number, ModeData>([
       recitingNotes: [{ pc: 0, rank: "principal", label: "historically raised from the primitive tenor b" }],
       scalePcs: [4, 5, 7, 9, 11, 0, 2],
       hexachords: ["naturale"],
-      profile: { mood: "mystic", ethos: "mysticus", phrasing: "solemn", melodic: "falling", tendency: "melismatic" },
+      profile: { mood: "mystic", ethos: "mysticus", guido: "fracti saltus", iohannes: "severa et quasi indignans persultatio", phrasing: "solemn", melodic: "falling", tendency: "melismatic" },
       modulations: { regular: [4, 12, 7, 9, 11], conceded: [2, 5], initials: [4, 5, 7, 12], rareInitials: [7] },
       ambitus: { lowest: 4, highest: 16, span: 12 },
       species: { fifth: [4, 11], fourth: [11, 4] },
@@ -189,7 +200,7 @@ export const MODES = new Map<number, ModeData>([
       ],
       scalePcs: [4, 5, 7, 9, 11, 0, 2],
       hexachords: ["naturale"],
-      profile: { mood: "harmonious", ethos: "harmonicus", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
+      profile: { mood: "harmonious", ethos: "harmonicus", guido: null, iohannes: "adulatorius sonus", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
       modulations: { regular: [4, 9, 7, 0, 5], conceded: [2, 11], initials: [0, 2, 4, 5, 7, 9], rareInitials: [7, 9] },
       ambitus: { lowest: -1, highest: 11, span: 12 },
       species: { fifth: [4, 11], fourth: [11, 4] },
@@ -211,7 +222,7 @@ export const MODES = new Map<number, ModeData>([
       ],
       scalePcs: [5, 7, 9, 11, 0, 2, 4],
       hexachords: ["molle"],
-      profile: { mood: "happy", ethos: "laetus", phrasing: "solemn", melodic: "rising", tendency: "melismatic" },
+      profile: { mood: "happy", ethos: "laetus", guido: null, iohannes: "modesta petulantia ac subitaneus ad finalem casus", phrasing: "solemn", melodic: "rising", tendency: "melismatic" },
       modulations: { regular: [5, 12, 9, 7], conceded: [11, 14, 16], initials: [5, 9, 12], rareInitials: [] },
       ambitus: { lowest: 5, highest: 17, span: 12 },
       species: { fifth: [5, 0], fourth: [0, 5] },
@@ -234,7 +245,7 @@ export const MODES = new Map<number, ModeData>([
       recitingNotes: [{ pc: 9, rank: "auxiliary", label: "psalmodic tenor; the mode's only note of composition is the final f, itself not used for recitation" }],
       scalePcs: [5, 7, 9, 11, 0, 2, 4],
       hexachords: ["molle"],
-      profile: { mood: "devout", ethos: "devotus", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
+      profile: { mood: "devout", ethos: "devotus", guido: "voluptas", iohannes: "lacrimosa vox", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
       modulations: { regular: [5, 9, 2, 0], conceded: [-1, 7, 10], initials: [0, 2, 5], rareInitials: [2] },
       ambitus: { lowest: 0, highest: 12, span: 12 },
       species: { fifth: [5, 0], fourth: [0, 5] },
@@ -257,7 +268,7 @@ export const MODES = new Map<number, ModeData>([
       ],
       scalePcs: [7, 9, 11, 0, 2, 4, 5],
       hexachords: ["durum"],
-      profile: { mood: "angelical", ethos: "angelicus", phrasing: "solemn", melodic: "rising", tendency: "melismatic" },
+      profile: { mood: "angelical", ethos: "angelicus", guido: "garrulitas", iohannes: "mimici saltus", phrasing: "solemn", melodic: "rising", tendency: "melismatic" },
       modulations: { regular: [7, 14, 12, 9], conceded: [11, 16], initials: [7, 9, 11, 12, 14], rareInitials: [9] },
       ambitus: { lowest: 7, highest: 19, span: 12 },
       species: { fifth: [7, 2], fourth: [2, 7] },
@@ -285,7 +296,7 @@ export const MODES = new Map<number, ModeData>([
       ],
       scalePcs: [7, 9, 11, 0, 2, 4, 5],
       hexachords: ["durum"],
-      profile: { mood: "perfect", ethos: "perfectus", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
+      profile: { mood: "perfect", ethos: "perfectus", guido: "suavitas", iohannes: "decens et quasi matronalis canor", phrasing: "lyrical", melodic: "arch", tendency: "neumatic" },
       modulations: { regular: [7, 12, 5, 9, 2], conceded: [11, 14], initials: [0, 2, 5, 7, 9, 12], rareInitials: [] },
       ambitus: { lowest: 2, highest: 14, span: 12 },
       species: { fifth: [7, 2], fourth: [2, 7] },
