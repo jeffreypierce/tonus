@@ -885,12 +885,19 @@ export function toSvg(
     let cx = atX;
     if (lo.shape !== "punctum") {
       // Quilisma/special lower note: keep its glyph, stack a punctum above
-      // sharing the right column, joined by a stem.
+      // sharing the right column. At a second the heads touch and take no
+      // stem (Solesmes); at a third or more a stem joins them, as it joins
+      // the plain pes below. The Gregorian books seldom leap from a quilisma,
+      // so the stemless form passed there; a repertory that does (`eewg`,
+      // `ggwi`) left the upper note floating free of the figure.
       const lower = placeNote(lo, cx);
       if (!lower) return cx;
       const upWidth = (GLYPHS[GLYPH.punctum]?.advance ?? 0) * r.glyphScale * r.noteScale;
       const upX = Math.max(cx, lower.inkRight - upWidth);
-      const upper = placeNote(hi, upX);          /* stacked, stemless (Solesmes) */
+      const upper = placeNote(hi, upX);
+      if (hi.staffPosition - lo.staffPosition > 1) {
+        body.push(stem(upper?.inkRight ?? lower.inkRight, lo.staffPosition, hi.staffPosition, false));
+      }
       return Math.max(lower.inkRight, upper?.inkRight ?? 0);
     }
     // Authentic stacked pes: base-registered components re-centered on pitch.

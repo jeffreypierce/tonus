@@ -172,6 +172,15 @@ export function buildPlates(tonus, fonts = {}) {
       },
     },
     {
+      title: "Quadrata — quilisma pes, by step and by leap",
+      note: "fwg the heads touching, no stem; ewg and dwg joined by a stem, as the plain pes is; cwed~ the quilisma inside a longer figure",
+      render: () => {
+        const gabc = "(c3) step(f/ffwg) third(e/eewg) fourth(d/ddwg) in(c/ccwed~) (::)";
+        const [c] = tonus.cantus({ gabc, incipit: "Quilisma pes", mode: 3 });
+        return tonus.inscriptio(tonus.notatio(c), { theme: JF });
+      },
+    },
+    {
       title: "Quadrata — heads: liquescents, orisci, strophae",
       note: "g G G~ G> g~ g< g> go1 go0 go~ gw gs gs< — every head its own Bravura glyph, none a shrunk punctum",
       render: () => {
