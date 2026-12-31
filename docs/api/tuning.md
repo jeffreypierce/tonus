@@ -772,6 +772,7 @@ tonus.temperamentum({ scale: sclFileString }); // name taken from the file
 
 Sources for this page are in the central [bibliography](https://github.com/jeffreypierce/tonus/blob/main/BIBLIOGRAPHY.md):
 `boethius-institutione`, `ptolemy-harmonics`, `schulter-harmony`,
-`rockstro-grove`, `niedermeyer-ortigue`, `bragers-treatise`,
-`sunol-textbook`, `apel-chant`, `saulnier-modes`, `liber-usualis`,
-`graduale-toni-communes`, `nocturnale-romanum`, `scala-format`.
+`rockstro-grove`, `guido-micrologus`, `iohannes-musica`,
+`niedermeyer-ortigue`, `bragers-treatise`, `sunol-textbook`, `apel-chant`,
+`saulnier-modes`, `liber-usualis`, `graduale-toni-communes`,
+`nocturnale-romanum`, `scala-format`.
