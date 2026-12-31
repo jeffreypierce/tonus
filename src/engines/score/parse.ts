@@ -895,7 +895,7 @@ export function parseGABC(
   }
   orientOrisci(events);
   assignIctus(events, facts, {
-    ictusBoost: articulation.ictusBoost ?? 1.08,
+    ictusBoost: articulation.ictusBoost ?? 1.04,
     durationMin: articulation.durationMin,
     durationMax: articulation.durationMax,
   });

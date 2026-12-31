@@ -132,7 +132,7 @@ export const ARTICULATION_PROFILES: Record<ArticulationType, ArticulationProfile
     contourScale: 0.12,
     neumeArch: 0.3,
     durArch: 0.05,
-    ictusBoost: 1.04,
+    ictusBoost: 1.02,
   },
   balanced: {
     weights: { ...BASE_WEIGHTS },
@@ -147,7 +147,7 @@ export const ARTICULATION_PROFILES: Record<ArticulationType, ArticulationProfile
     contourScale: 0.2,
     neumeArch: 0.5,
     durArch: 0.08,
-    ictusBoost: 1.08,
+    ictusBoost: 1.04,
   },
   expressive: {
     weights: { ...BASE_WEIGHTS, ictusWeight: 1.1, accentWeight: 0.55 },
@@ -162,7 +162,7 @@ export const ARTICULATION_PROFILES: Record<ArticulationType, ArticulationProfile
     contourScale: 0.28,
     neumeArch: 0.62,
     durArch: 0.1,
-    ictusBoost: 1.12,
+    ictusBoost: 1.06,
   },
 };
 

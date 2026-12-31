@@ -2,6 +2,41 @@
 
 All notable changes to tonus. Newest first.
 
+## 0.20.0 — 2026-12-31
+
+### Interpretation
+
+- **Breaking (output):** an ictic note lengthens half as far. `ictusBoost`
+  reads 1.02, 1.04 and 1.06 on the restrained, balanced and expressive
+  profiles, in the articulation and in the phrasing alike. The articulation
+  read 1.04, 1.08 and 1.12, and the phrasing 1.06, 1.08 and 1.12. Every
+  chant's durations move: at the reference reading an ictic note is 1.04 of
+  its plain length, where it was 1.08. `pondus: { ictusBoost: 1.08 }`
+  restores the earlier reference reading, row for row.
+
+### Census
+
+- **Breaking (data):** the census is re-baked on this engine. `degreeHist`
+  and `textual` weigh by duration, so the ictus change moved all 7,718 blocks
+  (`degreeHist` in 7,716 of them). The figures docs/api/census.md prints hold
+  to the places shown. CADENTIAE is unchanged.
+
+### Tuning
+
+- **Added:** `ModeProfile` carries `guido` and `iohannes`, the character two
+  medieval authors give the mode, each in his own phrase: Guido's
+  _Micrologus_ (c. 14) and John of Affligem's _De musica_ (c. 16). Guido
+  names modes III, VI, VII and VIII, so `guido` is `null` on the other four.
+  `ethos` and `mood` are unchanged, and the three readings are not
+  reconciled. The bibliography gains `guido-micrologus`, `iohannes-musica`
+  and `gajard-method`.
+
+### Rendering
+
+- A quilisma pes by a third or more takes a stem, as the plain pes does
+  (`eewg`, `ggwi`). At a second the heads touch and stand stemless, as
+  before.
+
 ## 0.19.1 — 2026-12-16
 
 ### Calendar
